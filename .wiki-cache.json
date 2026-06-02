@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "entries": {
+    "raw/zhihu/2026-06-01-gohumanloop-langgraph.md": {
+      "hash": "sha256:33e05e26b6c9d373865b3b9683f81f5f809822614f5b5a7a403ffcf8c726f823",
+      "ingested_at": "2026-06-01T15:13:04Z",
+      "source_page": "wiki/sources/使用GoHumanLoop增强你的Agent人机协同 - LangGraph 中的实践.md"
+    }
+  }
+}
