@@ -3,7 +3,7 @@ url: https://zhuanlan.zhihu.com/p/1927682387803891043
 title: "使用GoHumanLoop增强你的Agent人机协同 - LangGraph 中的实践"
 description: "GoHumanLoop 介绍GitHub地址：https://github.com/ptonlix/gohumanloop GoHumanLoop：是一个Python库，使AI Agent能够在关键阶段动态请求人类输入（批准/反馈/对话）。 核心功能：人类在环控制：让AI代理系统暂停…"
 author: "关于作者赛博东哥CyberFD  专注AI Agent流程管理｜个人知识管理与创造 回答13文章15关注者1,062​关注他​发私信"
-coverImage: "https://picx.zhimg.com/v2-17c93103c6c66912cb94bb7c6ff97f98_720w.jpg?source=172ae18b"
+coverImage: "../assets/2026-06-01-gohumanloop-langgraph-cover.jpg"
 language: "zh"
 captured_at: "2026-06-01T15:08:00.434Z"
 ---
@@ -16,7 +16,7 @@ captured_at: "2026-06-01T15:08:00.434Z"
 
 -   GitHub地址：
 
-![](https://pic1.zhimg.com/v2-34cd38e2add526a3aecdce76dfad3680_1440w.jpg)
+![](../assets/2026-06-01-gohumanloop-langgraph-fig1.jpg)
 
 GoHumanLoop 介绍
 
@@ -254,7 +254,7 @@ if __name__ == "__main__":
 
 上面这个例子中，定义了几个节点，workflow 流程如下：
 
-![](https://pica.zhimg.com/v2-5ec7da42b488949c5769b706256447b8_1440w.jpg)
+![](../assets/2026-06-01-gohumanloop-langgraph-fig2.jpg)
 
 -   `agent`： 通过 LLM 生成投资方案
 -   `human_review`：人工审核投资方案
@@ -600,19 +600,19 @@ uv run langgraph_adapter_example.py
 
 4\. 运行过程
 
-![](https://pic2.zhimg.com/v2-d2bd180a234143f18819cf17cb3d70ef_1440w.jpg)
+![](../assets/2026-06-01-gohumanloop-langgraph-fig3.jpg)
 
 交互过程一
 
 生成投资建议，获取人类反馈。根据指引输入`approve`
 
-![](https://picx.zhimg.com/v2-d65ca77d658dbc380f0ee64b5afd8b33_1440w.jpg)
+![](../assets/2026-06-01-gohumanloop-langgraph-fig4.jpg)
 
 交互过程二
 
 执行转账投资操作，获取审批。根据指引输入`approve`
 
-![](https://pic4.zhimg.com/v2-3d94741f1d182aaa429dffdea41b4c15_1440w.jpg)
+![](../assets/2026-06-01-gohumanloop-langgraph-fig5.jpg)
 
 交互过程三
 

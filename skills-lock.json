@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "skills": {
+    "aihot": {
+      "source": "KKKKhazix/khazix-skills",
+      "sourceType": "github",
+      "skillPath": "aihot/SKILL.md",
+      "computedHash": "4bed39cabf0ff002db8afcf878dd9fd6e826cfd977802b0ff4150ab4ab6f03f1"
+    },
+    "baoyu-article-illustrator": {
+      "source": "jimliu/baoyu-skills",
+      "sourceType": "github",
+      "skillPath": "skills/baoyu-article-illustrator/SKILL.md",
+      "computedHash": "14544d1f3b7ff8cfbb1e2604715059dd49d19af09c7a48a4ad75ff7ff21857b6"
+    },
+    "baoyu-cover-image": {
+      "source": "jimliu/baoyu-skills",
+      "sourceType": "github",
+      "skillPath": "skills/baoyu-cover-image/SKILL.md",
+      "computedHash": "95523f6faca2c2f704b9379d2213cedf9b3579a91040cf1ec5ebda8e00dc5b0a"
+    },
+    "baoyu-image-gen": {
+      "source": "jimliu/baoyu-skills",
+      "sourceType": "github",
+      "skillPath": "skills/baoyu-image-gen/SKILL.md",
+      "computedHash": "8a1da44bca43f2486749dd5530b8ae020bca11b77c0436ba6e91411c39d728b6"
+    },
+    "hv-analysis": {
+      "source": "KKKKhazix/khazix-skills",
+      "sourceType": "github",
+      "skillPath": "hv-analysis/SKILL.md",
+      "computedHash": "71e924a3018685b4b3de71c7e67e367764aac4cd49a6494f1557c0b534fc3b41"
+    },
+    "khazix-writer": {
+      "source": "KKKKhazix/khazix-skills",
+      "sourceType": "github",
+      "skillPath": "khazix-writer/SKILL.md",
+      "computedHash": "94aff4181751cb23a1ac22b2e757404de5d03e65c908c8fa3a2420aa6e7cfd2d"
+    }
+  }
+}

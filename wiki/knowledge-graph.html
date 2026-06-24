@@ -1,0 +1,4732 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>知识图谱 · 研究目的与方向</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238B2E24'/%3E%3Cpath d='M10 43 C17 34 22 25 29 31 C35 18 42 14 54 43' fill='none' stroke='%23FFFDF7' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M14 49 C24 45 34 46 50 49' fill='none' stroke='%23FFFDF7' stroke-width='3' stroke-linecap='round' opacity='.75'/%3E%3Ccircle cx='43' cy='18' r='3' fill='%23FFFDF7'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4efe4;
+      --surface: #fffdf7;
+      --surface-2: #f8f1e4;
+      --vellum: #e9ddc9;
+      --mist: #ece5d8;
+      --ink: #241f1a;
+      --muted: #6f6559;
+      --faint: #9b8f7e;
+      --rule: #d8cdbb;
+      --line: #cfc4b1;
+      --cinnabar: #8b2e24;
+      --cinnabar-2: #a23b2a;
+      --jade: #4b7564;
+      --green: #3e6b4b;
+      --night: #315f72;
+      --amber: #b7791f;
+      --violet: #6f557f;
+      --shadow: 0 18px 36px rgba(36, 31, 26, .11);
+      --soft-shadow: 0 10px 24px rgba(36, 31, 26, .08);
+      --radius: 12px;
+      --font-serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+      --font-ui: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --font-mono: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 253, 247, .72), transparent 28%),
+        radial-gradient(circle at 90% 18%, rgba(75, 117, 100, .12), transparent 28%),
+        linear-gradient(145deg, #f4efe4 0%, #ece4d4 48%, #f6f0e4 100%);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      overflow: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::before {
+      opacity: .42;
+      background-image:
+        repeating-linear-gradient(0deg, transparent 0 31px, rgba(104, 88, 66, .055) 31px 32px),
+        repeating-linear-gradient(90deg, transparent 0 31px, rgba(104, 88, 66, .042) 31px 32px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .48 0 0 0 0 .34 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+    }
+
+    body::after {
+      background:
+        linear-gradient(90deg, transparent 0 86px, rgba(139, 46, 36, .22) 86px 87px, transparent 87px),
+        linear-gradient(180deg, rgba(255, 255, 255, .28), transparent 22%);
+    }
+
+    button,
+    input,
+    a {
+      font: inherit;
+    }
+
+    button,
+    input,
+    a {
+      min-height: 44px;
+    }
+
+    a {
+      color: inherit;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid rgba(139, 46, 36, .72);
+      outline-offset: 3px;
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(236px, 276px) minmax(520px, 1fr) minmax(300px, 370px);
+      grid-template-rows: auto 1fr;
+      gap: 16px;
+      padding: 14px 16px 16px 24px;
+    }
+
+    .app[data-reading="1"] {
+      grid-template-columns: minmax(226px, 260px) minmax(500px, 1fr) minmax(340px, 430px);
+    }
+
+    .topbar {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(240px, 1fr) auto;
+      gap: 18px;
+      align-items: center;
+      padding: 14px 16px 13px 18px;
+      background: rgba(255, 253, 247, .82);
+      border: 1px solid rgba(216, 205, 187, .92);
+      border-radius: var(--radius);
+      box-shadow: var(--soft-shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .brand {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .seal {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border-radius: 10px;
+      background:
+        linear-gradient(135deg, rgba(139, 46, 36, .95), rgba(162, 59, 42, .95)),
+        var(--cinnabar);
+      color: #fffdf7;
+      box-shadow: inset 0 0 0 1px rgba(255, 253, 247, .28), 0 10px 18px rgba(139, 46, 36, .22);
+    }
+
+    .seal svg {
+      width: 29px;
+      height: 29px;
+      display: block;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(21px, 2vw, 31px);
+      line-height: 1.08;
+      letter-spacing: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill,
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 32px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(216, 205, 187, .92);
+      background: rgba(248, 241, 228, .84);
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    button.chip {
+      min-height: 44px;
+    }
+
+    button[disabled],
+    .is-disabled {
+      cursor: not-allowed;
+      opacity: .62;
+      filter: saturate(.65);
+    }
+
+    button[disabled],
+    .is-disabled,
+    .node.is-disabled {
+      border-style: dashed;
+      background-image: repeating-linear-gradient(135deg, transparent 0 8px, rgba(111, 101, 89, .08) 8px 10px);
+    }
+
+    .is-disabled::after {
+      content: "不可用";
+      display: inline-flex;
+      align-items: center;
+      min-height: 20px;
+      margin-left: 8px;
+      padding: 0 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(111, 101, 89, .36);
+      color: var(--muted);
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 99px;
+      background: var(--green);
+      box-shadow: 0 0 0 4px rgba(62, 107, 75, .12);
+    }
+
+    .icon-button,
+    .ghost-button,
+    .primary-button,
+    .state-button,
+    .nav-item,
+    .node {
+      border: 0;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    .icon-button {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid rgba(216, 205, 187, .94);
+      background: rgba(255, 253, 247, .82);
+      display: inline-grid;
+      place-items: center;
+      color: var(--muted);
+    }
+
+    .ghost-button,
+    .primary-button,
+    .state-button {
+      border-radius: 10px;
+      padding: 0 12px;
+      border: 1px solid rgba(216, 205, 187, .94);
+      background: rgba(255, 253, 247, .82);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .primary-button {
+      border-color: var(--cinnabar);
+      background: var(--cinnabar);
+      color: #fffdf7;
+      box-shadow: 0 10px 18px rgba(139, 46, 36, .18);
+    }
+
+    .ghost-button:hover,
+    .state-button:hover,
+    .icon-button:hover,
+    .nav-item:hover,
+    .node:hover {
+      transform: translateY(-1px);
+      border-color: rgba(139, 46, 36, .42);
+      box-shadow: 0 8px 16px rgba(36, 31, 26, .08);
+    }
+
+    .github-button {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .github-button svg {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+    }
+
+    .mobile-atlas-preview,
+    .sidebar,
+    .drawer,
+    .canvas-card {
+      min-height: 0;
+      border: 1px solid rgba(216, 205, 187, .92);
+      background: rgba(255, 253, 247, .76);
+      border-radius: var(--radius);
+      box-shadow: var(--soft-shadow);
+      backdrop-filter: blur(9px);
+    }
+
+    .mobile-atlas-preview {
+      display: none;
+    }
+
+    .sidebar {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 15px 22px 15px 15px;
+      overflow-y: auto;
+    }
+
+    .sidebar::after,
+    .drawer::before {
+      content: "";
+      position: absolute;
+      top: 16px;
+      bottom: 16px;
+      width: 1px;
+      background: rgba(139, 46, 36, .24);
+      pointer-events: none;
+    }
+
+    .sidebar::after {
+      right: 14px;
+    }
+
+    .drawer::before {
+      left: 14px;
+    }
+
+    .section {
+      position: relative;
+      display: grid;
+      gap: 9px;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      min-height: 24px;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .04em;
+    }
+
+    .section-title b {
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 15px;
+      letter-spacing: 0;
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      min-height: 46px;
+      padding: 0 42px 0 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(216, 205, 187, .95);
+      background: rgba(248, 241, 228, .78);
+      color: var(--ink);
+    }
+
+    .search-box span {
+      position: absolute;
+      right: 13px;
+      top: 50%;
+      translate: 0 -50%;
+      color: var(--faint);
+    }
+
+    .nav-list,
+    .queue-list,
+    .start-list,
+    .neighbor-list,
+    .notes-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .nav-item,
+    .queue-card,
+    .start-card,
+    .neighbor-card,
+    .note-card,
+    .state-panel {
+      width: 100%;
+      min-width: 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(216, 205, 187, .92);
+      background: rgba(248, 241, 228, .66);
+      text-align: left;
+    }
+
+    .start-card[data-preview-start="true"] {
+      border-color: rgba(139, 46, 36, .42);
+      background: rgba(248, 241, 228, .78);
+      box-shadow: inset 3px 0 0 rgba(139, 46, 36, .56);
+    }
+
+    .nav-item {
+      display: grid;
+      grid-template-columns: 10px 1fr auto;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .nav-item[aria-pressed="true"] {
+      border-color: rgba(139, 46, 36, .46);
+      background: rgba(255, 253, 247, .94);
+      box-shadow: inset 3px 0 0 var(--cinnabar), 0 7px 16px rgba(36, 31, 26, .07);
+    }
+
+    .swatch {
+      width: 10px;
+      height: 28px;
+      border-radius: 99px;
+      background: var(--night);
+    }
+
+    .nav-copy,
+    .card-copy {
+      min-width: 0;
+    }
+
+    .nav-copy strong,
+    .card-copy strong {
+      display: block;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-family: var(--font-serif);
+      font-size: 14px;
+      line-height: 1.3;
+    }
+
+    .nav-copy span,
+    .card-copy span {
+      display: block;
+      margin-top: 3px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .count {
+      font-family: var(--font-mono);
+      color: var(--cinnabar);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      padding: 5px;
+      border-radius: 12px;
+      background: rgba(233, 221, 201, .52);
+      border: 1px solid rgba(216, 205, 187, .82);
+    }
+
+    .segmented button {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 8px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .segmented button[aria-pressed="true"] {
+      color: var(--ink);
+      background: rgba(255, 253, 247, .92);
+      box-shadow: 0 5px 12px rgba(36, 31, 26, .08);
+    }
+
+    .queue-card {
+      display: grid;
+      gap: 10px;
+    }
+
+    .queue-item {
+      display: grid;
+      grid-template-columns: 4px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      min-width: 0;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(216, 205, 187, .92);
+      background: rgba(255, 253, 247, .72);
+      text-align: left;
+    }
+
+    .queue-item[aria-current="true"] {
+      border-color: rgba(139, 46, 36, .42);
+      background: rgba(255, 253, 247, .94);
+      box-shadow: 0 7px 16px rgba(36, 31, 26, .07);
+    }
+
+    .queue-item__marker {
+      width: 4px;
+      align-self: stretch;
+      border-radius: 99px;
+      background: var(--night);
+    }
+
+    .queue-item[data-kind="note"] .queue-item__marker {
+      background: var(--cinnabar);
+    }
+
+    .queue-item[data-kind="favorite"] .queue-item__marker {
+      background: var(--jade);
+    }
+
+    .queue-item__copy {
+      min-width: 0;
+      display: grid;
+      gap: 3px;
+    }
+
+    .queue-item__copy strong {
+      min-width: 0;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 13px;
+      line-height: 1.3;
+    }
+
+    .queue-item__copy span {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .queue-item__badge {
+      color: var(--cinnabar);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    .queue-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .metric {
+      padding: 9px;
+      border-radius: 9px;
+      background: rgba(255, 253, 247, .72);
+      border: 1px dashed rgba(216, 205, 187, .95);
+    }
+
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .metric b {
+      display: block;
+      margin-top: 5px;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .canvas-card {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      background:
+        linear-gradient(180deg, rgba(255, 253, 247, .62), rgba(248, 241, 228, .58)),
+        var(--surface-2);
+    }
+
+    .canvas-card::before,
+    .canvas-card::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .canvas-card::before {
+      inset: 64px 16px 72px;
+      opacity: .66;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='920' height='620' viewBox='0 0 920 620'%3E%3Cg fill='none' stroke='%23cfc4b1' stroke-width='1.35' opacity='.9'%3E%3Cpath d='M-20 480 C88 420 140 448 212 386 C298 312 364 378 454 322 C548 264 608 278 704 228 C798 180 856 206 946 150'/%3E%3Cpath d='M-28 525 C86 462 166 492 244 426 C332 350 394 414 482 352 C574 288 638 306 734 254 C820 208 880 236 952 196'/%3E%3Cpath d='M18 372 C112 324 170 340 240 282 C324 212 386 272 466 222 C542 174 636 190 700 142 C782 82 854 120 930 78'/%3E%3Cpath d='M44 540 C118 520 148 558 218 522 C306 478 340 514 430 462 C514 414 586 430 674 386 C778 334 826 362 912 322'/%3E%3Cpath d='M-32 262 C60 224 112 242 174 198 C244 148 300 184 374 142 C450 96 520 106 594 72 C686 32 760 56 930 4'/%3E%3Cpath d='M72 470 C156 430 218 456 290 404 C366 350 424 392 512 338 C602 284 662 302 742 260 C812 224 856 238 936 198'/%3E%3Cpath d='M80 302 C154 266 218 286 286 238 C350 190 422 218 492 178 C568 134 650 142 724 96 C796 52 854 72 930 34'/%3E%3C/g%3E%3Cg fill='none' stroke='%23315f72' stroke-width='1.1' opacity='.22'%3E%3Cpath d='M120 154 L206 198 L316 162 L430 236 L546 176 L678 226 L798 144'/%3E%3Cpath d='M172 398 L260 338 L368 390 L486 316 L604 356 L732 294'/%3E%3Cpath d='M236 112 L330 92 L426 140 L528 106 L632 156 L738 112'/%3E%3C/g%3E%3Cg fill='%23315f72' opacity='.18'%3E%3Ccircle cx='120' cy='154' r='3'/%3E%3Ccircle cx='316' cy='162' r='2.6'/%3E%3Ccircle cx='546' cy='176' r='2.8'/%3E%3Ccircle cx='798' cy='144' r='3'/%3E%3Ccircle cx='260' cy='338' r='2.4'/%3E%3Ccircle cx='604' cy='356' r='2.4'/%3E%3Ccircle cx='738' cy='112' r='2.8'/%3E%3C/g%3E%3C/svg%3E") center / cover no-repeat;
+    }
+
+    .canvas-card::after {
+      inset: 0;
+      background:
+        radial-gradient(circle at 52% 38%, rgba(49, 95, 114, .16), transparent 18%),
+        radial-gradient(circle at 70% 56%, rgba(75, 117, 100, .12), transparent 22%),
+        radial-gradient(circle at 35% 62%, rgba(139, 46, 36, .10), transparent 18%),
+        linear-gradient(90deg, rgba(255, 253, 247, .1), rgba(236, 229, 216, .18), rgba(255, 253, 247, .1));
+      mix-blend-mode: multiply;
+    }
+
+    .mobile-atlas-preview {
+      position: relative;
+      overflow: hidden;
+      padding: 12px;
+      background:
+        linear-gradient(180deg, rgba(255, 253, 247, .76), rgba(248, 241, 228, .66)),
+        var(--surface-2);
+    }
+
+    .mobile-atlas-preview::before {
+      content: "";
+      position: absolute;
+      inset: 8px 10px;
+      pointer-events: none;
+      opacity: .72;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='112' viewBox='0 0 340 112'%3E%3Cg fill='none' stroke='%23cfc4b1' stroke-width='1.1' opacity='.86'%3E%3Cpath d='M-4 88 C32 58 64 76 96 50 C132 22 164 44 202 30 C246 14 280 34 346 10'/%3E%3Cpath d='M-10 106 C34 78 72 96 108 68 C148 38 178 60 218 44 C258 28 296 46 348 24'/%3E%3Cpath d='M10 66 C48 42 78 52 112 30 C150 8 184 24 218 16 C258 6 292 16 340 2'/%3E%3C/g%3E%3Cg fill='none' stroke='%23315f72' stroke-width='1' opacity='.26'%3E%3Cpath d='M48 68 L104 44 L164 56 L226 32 L292 50'/%3E%3Cpath d='M84 88 L146 74 L206 90 L272 70'/%3E%3C/g%3E%3Cg fill='%23315f72' opacity='.32'%3E%3Ccircle cx='48' cy='68' r='3'/%3E%3Ccircle cx='164' cy='56' r='3'/%3E%3Ccircle cx='292' cy='50' r='3'/%3E%3C/g%3E%3Cg fill='%238b2e24' opacity='.8'%3E%3Ccircle cx='104' cy='44' r='4'/%3E%3C/g%3E%3Cg fill='%234b7564' opacity='.72'%3E%3Ccircle cx='226' cy='32' r='4'/%3E%3C/g%3E%3C/svg%3E") center / cover no-repeat;
+    }
+
+    .preview-copy,
+    .preview-map {
+      position: relative;
+      z-index: 1;
+    }
+
+    .preview-copy {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .preview-copy strong {
+      font-family: var(--font-serif);
+      font-size: 16px;
+    }
+
+    .preview-copy span {
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .preview-map {
+      height: 94px;
+      border-radius: 11px;
+      border: 1px solid rgba(216, 205, 187, .86);
+      background: rgba(255, 253, 247, .38);
+    }
+
+    .canvas-toolbar,
+    .canvas-footer {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+    }
+
+    .canvas-toolbar {
+      border-bottom: 1px solid rgba(216, 205, 187, .78);
+      background: rgba(255, 253, 247, .72);
+    }
+
+    .canvas-title {
+      min-width: 0;
+    }
+
+    .canvas-title strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .canvas-title span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .canvas-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .atlas {
+      position: relative;
+      z-index: 1;
+      min-height: 0;
+      overflow: hidden;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .atlas.is-panning {
+      cursor: grabbing;
+    }
+
+    .mist {
+      position: absolute;
+      inset: auto -10% 8% -10%;
+      height: 28%;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 28% 55%, rgba(255, 253, 247, .56), transparent 56%),
+        radial-gradient(ellipse at 70% 48%, rgba(236, 229, 216, .6), transparent 58%);
+      filter: blur(18px);
+      opacity: .9;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+
+    .graph-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    #edge-layer,
+    #node-layer {
+      transform-origin: 0 0;
+    }
+
+    #node-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      will-change: transform;
+    }
+
+    .edge {
+      fill: none;
+      stroke-linecap: round;
+      opacity: .74;
+    }
+
+    .edge.extracted {
+      stroke: rgba(49, 95, 114, .74);
+      stroke-width: 2.4;
+    }
+
+    .edge.inferred {
+      stroke: rgba(75, 117, 100, .62);
+      stroke-width: 1.7;
+      stroke-dasharray: 6 8;
+    }
+
+    .edge.ambiguous {
+      stroke: rgba(183, 121, 31, .66);
+      stroke-width: 1.6;
+      stroke-dasharray: 2 7;
+    }
+
+    .edge.unverified {
+      stroke: rgba(111, 101, 89, .45);
+      stroke-width: 1.2;
+      stroke-dasharray: 1 8;
+    }
+
+    .node {
+      position: absolute;
+      z-index: 3;
+      min-height: 46px;
+      max-width: 178px;
+      padding: 8px 11px;
+      border-radius: 12px;
+      border: 1px solid rgba(216, 205, 187, .98);
+      background: rgba(255, 253, 247, .88);
+      box-shadow: 0 12px 22px rgba(36, 31, 26, .09), inset 0 0 0 1px rgba(255, 255, 255, .44);
+      translate: -50% -50%;
+      transition: opacity .16s ease, transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+      text-align: left;
+    }
+
+    .node::before {
+      content: "";
+      position: absolute;
+      inset: -7px;
+      border-radius: 17px;
+      background: radial-gradient(circle, rgba(49, 95, 114, .18), transparent 66%);
+      z-index: -1;
+      opacity: .46;
+    }
+
+    .node[data-type="topic"] {
+      border-left: 5px solid var(--cinnabar);
+    }
+
+    .node[data-type="entity"] {
+      border-left: 5px solid var(--night);
+    }
+
+    .node[data-type="source"] {
+      border-left: 5px solid var(--jade);
+    }
+
+    .node[aria-pressed="true"] {
+      border-color: rgba(139, 46, 36, .74);
+      box-shadow: 0 16px 28px rgba(139, 46, 36, .16), 0 0 0 4px rgba(139, 46, 36, .1);
+      transform: translateY(-2px);
+    }
+
+    .node.is-dim,
+    .edge.is-dim {
+      opacity: .18;
+    }
+
+    .node.is-disabled {
+      opacity: .72;
+    }
+
+    .node.is-disabled::before {
+      background: radial-gradient(circle, rgba(111, 101, 89, .16), transparent 66%);
+    }
+
+    .node.is-disabled .spark {
+      background: var(--muted);
+      box-shadow: none;
+    }
+
+    .node.is-hidden {
+      display: none;
+    }
+
+    .node-kind {
+      display: block;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .node-name {
+      display: block;
+      max-width: 146px;
+      margin-top: 3px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .node-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      color: var(--faint);
+      font-size: 11px;
+    }
+
+    .spark {
+      width: 5px;
+      height: 5px;
+      border-radius: 99px;
+      background: var(--night);
+      box-shadow: 0 0 10px rgba(49, 95, 114, .7);
+    }
+
+    .empty-state,
+    .loading-state,
+    .error-state {
+      position: absolute;
+      z-index: 5;
+      left: 50%;
+      top: 50%;
+      width: min(360px, calc(100% - 48px));
+      translate: -50% -50%;
+      padding: 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(216, 205, 187, .95);
+      background: rgba(255, 253, 247, .9);
+      box-shadow: var(--shadow);
+      text-align: center;
+      display: none;
+    }
+
+    .state-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 18px;
+    }
+
+    .state-copy {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      margin: 0 auto 12px;
+      border-radius: 99px;
+      border: 2px solid rgba(216, 205, 187, .95);
+      border-top-color: var(--cinnabar);
+      animation: spin .9s linear infinite;
+    }
+
+    .atlas[data-mode="loading"] .loading-state,
+    .atlas[data-mode="empty"] .empty-state,
+    .atlas[data-mode="error"] .error-state {
+      display: block;
+    }
+
+    .atlas[data-mode="loading"] .node,
+    .atlas[data-mode="loading"] .edge,
+    .atlas[data-mode="empty"] .node,
+    .atlas[data-mode="empty"] .edge,
+    .atlas[data-mode="error"] .node,
+    .atlas[data-mode="error"] .edge {
+      opacity: .1;
+    }
+
+    .canvas-footer {
+      border-top: 1px solid rgba(216, 205, 187, .78);
+      background: rgba(255, 253, 247, .7);
+      align-items: stretch;
+    }
+
+    .legend,
+    .mini-map,
+    .insight {
+      min-width: 0;
+      border: 1px solid rgba(216, 205, 187, .82);
+      border-radius: 10px;
+      background: rgba(248, 241, 228, .62);
+      padding: 10px;
+    }
+
+    .legend {
+      flex: 1.2;
+    }
+
+    .mini-map {
+      flex: .9;
+      min-width: 138px;
+    }
+
+    .insight {
+      flex: 1.15;
+    }
+
+    .footer-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .confidence-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .confidence {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .confidence i {
+      width: 22px;
+      border-top: 2px solid var(--night);
+    }
+
+    .confidence:nth-child(2) i {
+      border-top-color: var(--jade);
+      border-top-style: dashed;
+    }
+
+    .confidence:nth-child(3) i {
+      border-top-color: var(--amber);
+      border-top-style: dotted;
+    }
+
+    .confidence:nth-child(4) i {
+      border-top-color: var(--muted);
+      border-top-style: dotted;
+    }
+
+    .mini-map svg {
+      width: 100%;
+      height: 54px;
+      display: block;
+      cursor: crosshair;
+      touch-action: manipulation;
+    }
+
+    .mini-map .mini-map-viewport {
+      fill: rgba(139, 46, 36, .06);
+      stroke: var(--cinnabar);
+      stroke-width: 1.35;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .insight strong {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-family: var(--font-serif);
+      font-size: 13px;
+    }
+
+    .insight p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .drawer {
+      position: relative;
+      min-width: 0;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: 0 0 0 12px;
+      overflow: hidden;
+    }
+
+    .drawer,
+    .drawer * {
+      min-width: 0;
+    }
+
+    .drawer-header {
+      padding: 18px 18px 13px;
+      border-bottom: 1px solid rgba(216, 205, 187, .82);
+      background: rgba(255, 253, 247, .72);
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--cinnabar);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .drawer h2 {
+      margin: 9px 0 0;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow-wrap: anywhere;
+      font-family: var(--font-serif);
+      font-size: 25px;
+      line-height: 1.16;
+      letter-spacing: 0;
+    }
+
+    .drawer-subtitle {
+      margin: 8px 0 0;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .drawer-body {
+      min-height: 0;
+      padding: 16px 18px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: grid;
+      align-content: start;
+      gap: 15px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .meta-box {
+      min-width: 0;
+      padding: 10px;
+      border: 1px solid rgba(216, 205, 187, .9);
+      border-radius: 10px;
+      background: rgba(248, 241, 228, .62);
+    }
+
+    .meta-box span {
+      display: block;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .04em;
+    }
+
+    .meta-box b {
+      display: block;
+      margin-top: 5px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow-wrap: anywhere;
+      font-family: var(--font-serif);
+      font-size: 14px;
+    }
+
+    .drawer-section {
+      display: grid;
+      gap: 8px;
+    }
+
+    .drawer-section h3 {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 15px;
+    }
+
+    .summary-card {
+      padding: 12px 13px;
+      border-left: 3px solid var(--cinnabar);
+      border-radius: 0 10px 10px 0;
+      background: rgba(248, 241, 228, .66);
+      color: var(--ink);
+      line-height: 1.68;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .knowledge-card {
+      display: grid;
+      gap: 10px;
+      min-width: 0;
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(216, 205, 187, .88);
+      background: rgba(255, 253, 247, .7);
+      color: var(--ink);
+      line-height: 1.72;
+      font-size: 13px;
+      overflow-x: hidden;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .knowledge-card p {
+      margin: 0;
+    }
+
+    .knowledge-card h1,
+    .knowledge-card h2,
+    .knowledge-card h3,
+    .knowledge-card h4,
+    .knowledge-card h5,
+    .knowledge-card h6 {
+      margin: 4px 0 0;
+      overflow-wrap: anywhere;
+      font-family: var(--font-serif);
+      line-height: 1.35;
+    }
+
+    .knowledge-card ul,
+    .knowledge-card ol {
+      margin: 0;
+      padding-left: 1.35em;
+    }
+
+    .knowledge-card pre {
+      max-width: 100%;
+      margin: 0;
+      padding: 10px 11px;
+      overflow-x: auto;
+      border-radius: 9px;
+      background: rgba(36, 31, 26, .06);
+      white-space: pre;
+    }
+
+    .knowledge-card code {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      font-family: var(--font-mono);
+      font-size: .94em;
+    }
+
+    .knowledge-card pre code {
+      overflow-wrap: normal;
+      word-break: normal;
+      white-space: pre;
+    }
+
+    .knowledge-card img,
+    .knowledge-card video {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .knowledge-card table {
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+      border-collapse: collapse;
+    }
+
+    .neighbor-section {
+      padding: 0;
+      border: 1px solid rgba(216, 205, 187, .88);
+      border-radius: 10px;
+      background: rgba(248, 241, 228, .48);
+      overflow: hidden;
+    }
+
+    .neighbor-section > summary {
+      min-height: 44px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      list-style: none;
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 15px;
+    }
+
+    .neighbor-section > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .neighbor-section > summary span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .neighbor-section > summary small {
+      color: var(--muted);
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 400;
+    }
+
+    .neighbor-section > summary::after {
+      content: "展开";
+      flex: 0 0 auto;
+      color: var(--cinnabar);
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .neighbor-section[open] > summary::after {
+      content: "收起";
+    }
+
+    .neighbor-section .neighbor-list {
+      padding: 0 12px 12px;
+    }
+
+    .neighbor-section[open] .neighbor-list {
+      max-height: 168px;
+      overflow-y: auto;
+      padding-right: 8px;
+      scrollbar-gutter: stable;
+    }
+
+    .neighbor-section[open] .neighbor-list::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .neighbor-section[open] .neighbor-list::-webkit-scrollbar-thumb {
+      border-radius: 999px;
+      background: rgba(111, 101, 89, .32);
+    }
+
+    .neighbor-card,
+    .note-card,
+    .start-card {
+      display: grid;
+      gap: 4px;
+      color: var(--ink);
+    }
+
+    .note-card {
+      border-style: dashed;
+      background: rgba(255, 253, 247, .62);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .drawer-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      padding: 13px 18px 16px;
+      border-top: 1px solid rgba(216, 205, 187, .82);
+      background: rgba(255, 253, 247, .76);
+    }
+
+    .state-dock {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .state-button {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 12px;
+      font-size: 12px;
+    }
+
+    .state-button[aria-pressed="true"] {
+      border-color: rgba(139, 46, 36, .55);
+      color: var(--cinnabar);
+      background: rgba(255, 253, 247, .96);
+    }
+
+    .hidden-count {
+      display: none;
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(183, 121, 31, .48);
+      background: rgba(248, 232, 196, .55);
+      color: var(--ink);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .hidden-count.is-visible {
+      display: block;
+    }
+
+
+    .node.is-compact {
+      min-height: 34px;
+      max-width: 130px;
+      padding: 6px 9px;
+      border-radius: 10px;
+    }
+
+    .node.is-compact .node-kind,
+    .node.is-compact .node-meta {
+      display: none;
+    }
+
+    .node.is-compact .node-name {
+      max-width: 104px;
+      font-size: 12px;
+    }
+
+    .node.is-point,
+    .node.is-overview {
+      width: 14px;
+      height: 14px;
+      min-width: 14px;
+      min-height: 14px;
+      padding: 0;
+      border-radius: 999px;
+      border: 0;
+      background: var(--night);
+      box-shadow: 0 0 0 4px rgba(49, 95, 114, .14);
+    }
+
+    .node.is-point[data-type="topic"],
+    .node.is-overview[data-type="topic"] { background: var(--cinnabar); }
+
+    .node.is-point[data-type="source"],
+    .node.is-overview[data-type="source"] { background: var(--jade); }
+
+    .node.is-point .node-kind,
+    .node.is-point .node-name,
+    .node.is-point .node-meta,
+    .node.is-overview .node-kind,
+    .node.is-overview .node-name,
+    .node.is-overview .node-meta {
+      display: none;
+    }
+
+    .node.is-label-hidden .node-name {
+      display: none;
+    }
+
+    .node[data-visual-role="landmark"] {
+      min-height: 30px;
+      max-width: 150px;
+      padding: 5px 10px 5px 24px;
+      border: 1px solid rgba(216, 205, 187, .78);
+      border-radius: 999px 8px 8px 999px;
+      background: rgba(255, 253, 247, .7);
+      box-shadow: 0 8px 16px rgba(36, 31, 26, .06);
+    }
+
+    .node[data-visual-role="landmark"]::before {
+      inset: auto auto auto 9px;
+      top: 50%;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--night);
+      opacity: .78;
+      translate: 0 -50%;
+    }
+
+    .node[data-visual-role="landmark"][data-type="topic"]::before {
+      background: var(--cinnabar);
+    }
+
+    .node[data-visual-role="landmark"][data-type="source"]::before {
+      background: var(--jade);
+    }
+
+    .node[data-visual-role="landmark"] .node-kind,
+    .node[data-visual-role="landmark"] .node-meta {
+      display: none;
+    }
+
+    .node[data-visual-role="landmark"] .node-name {
+      max-width: 116px;
+      margin-top: 0;
+      font-size: 12px;
+      line-height: 1.2;
+    }
+
+    .node[data-visual-role="index-slip"] {
+      min-height: 42px;
+      max-width: 182px;
+      padding: 8px 11px 8px 13px;
+      border-radius: 8px 12px 12px 8px;
+      background: rgba(255, 253, 247, .92);
+      box-shadow: 0 13px 24px rgba(36, 31, 26, .1), inset 0 0 0 1px rgba(255, 255, 255, .5);
+    }
+
+    .node[data-visual-role="index-slip"]::before {
+      inset: -6px;
+      border-radius: 13px;
+      background: radial-gradient(circle, rgba(49, 95, 114, .16), transparent 68%);
+      opacity: .42;
+      translate: 0 0;
+      width: auto;
+      height: auto;
+    }
+
+    .node[data-visual-role="index-slip"][data-start-node="true"] {
+      border-color: rgba(139, 46, 36, .42);
+      box-shadow: 0 14px 26px rgba(139, 46, 36, .11), inset 0 0 0 1px rgba(255, 253, 247, .82);
+    }
+
+    .node.is-preview-start {
+      border-color: rgba(139, 46, 36, .48);
+      box-shadow: 0 14px 26px rgba(139, 46, 36, .12), 0 0 0 3px rgba(139, 46, 36, .07);
+    }
+
+    .node.is-compact[data-visual-role="index-slip"] {
+      min-height: 34px;
+      max-width: 138px;
+      padding: 6px 9px 6px 10px;
+    }
+
+    .node.is-compact[data-visual-role="index-slip"] .node-name {
+      max-width: 112px;
+    }
+
+    .node[data-visual-role="cinnabar-note"] {
+      min-height: 48px;
+      max-width: 190px;
+      padding: 9px 12px 9px 14px;
+      border-radius: 9px 14px 14px 9px;
+      border-color: rgba(139, 46, 36, .78);
+      background: rgba(255, 253, 247, .96);
+      box-shadow: 0 17px 30px rgba(139, 46, 36, .18), 0 0 0 4px rgba(139, 46, 36, .11);
+    }
+
+    .node[data-visual-role="cinnabar-note"]::before {
+      inset: -8px;
+      border-radius: 17px;
+      background: radial-gradient(circle, rgba(139, 46, 36, .2), transparent 68%);
+      opacity: .78;
+      translate: 0 0;
+      width: auto;
+      height: auto;
+    }
+
+    .node[data-visual-role="map-pin"] {
+      width: 14px;
+      height: 14px;
+      min-width: 14px;
+      min-height: 14px;
+      max-width: 14px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      box-shadow: 0 0 0 4px rgba(49, 95, 114, .14);
+    }
+
+    .node[data-visual-role="map-pin"]::before {
+      inset: -6px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(49, 95, 114, .18), transparent 70%);
+      opacity: .7;
+      translate: 0 0;
+      width: auto;
+      height: auto;
+    }
+
+    .density-notice {
+      position: absolute;
+      z-index: 4;
+      right: 18px;
+      bottom: 18px;
+      max-width: 280px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(183, 121, 31, .45);
+      background: rgba(255, 253, 247, .82);
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+      box-shadow: var(--soft-shadow);
+      display: none;
+    }
+
+    .atlas[data-density="overview"] .density-notice {
+      display: block;
+    }
+
+    .knowledge-card a.wikilink {
+      display: inline;
+      min-height: 0;
+      color: var(--cinnabar);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .knowledge-card a.wikilink--dead {
+      color: var(--muted);
+      text-decoration-style: dotted;
+    }
+
+    .drawer[data-state="start-preview"] .summary-card {
+      border-left-color: var(--night);
+      background: rgba(248, 241, 228, .72);
+    }
+
+    .drawer[data-state="start-preview"] .knowledge-card {
+      border-style: dashed;
+      background: rgba(255, 253, 247, .62);
+    }
+
+    .drawer[data-state="start-preview"] #queue-action {
+      background: var(--cinnabar);
+      color: var(--surface);
+      border-color: var(--cinnabar);
+    }
+
+    @keyframes drift {
+      from {
+        transform: translateX(-2%);
+      }
+      to {
+        transform: translateX(3%);
+      }
+    }
+
+    @keyframes spin {
+      to {
+        rotate: 360deg;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .001ms !important;
+      }
+    }
+
+    @media (max-width: 1180px) {
+      .app {
+        grid-template-columns: 238px minmax(460px, 1fr) 318px;
+        gap: 12px;
+        padding: 12px;
+      }
+
+      .app[data-reading="1"] {
+        grid-template-columns: 230px minmax(430px, 1fr) minmax(318px, 360px);
+      }
+
+      .status-strip .status-pill:nth-child(3) {
+        display: none;
+      }
+
+      .canvas-footer {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .insight {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 900px) {
+      body {
+        overflow: auto;
+      }
+
+      .app {
+        min-height: 100vh;
+        height: auto;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto minmax(620px, 72vh) auto;
+        padding: 10px;
+      }
+
+      .app[data-reading="1"] {
+        grid-template-columns: 1fr;
+      }
+
+      .mobile-atlas-preview {
+        display: block;
+      }
+
+      .topbar {
+        grid-template-columns: 1fr;
+      }
+
+      .status-strip {
+        justify-content: flex-start;
+      }
+
+      .sidebar {
+        max-height: none;
+        overflow: visible;
+      }
+
+      .drawer {
+        min-height: 560px;
+      }
+
+      .brand h1,
+      .brand p {
+        white-space: normal;
+      }
+
+      .canvas-footer {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .brand {
+        align-items: flex-start;
+      }
+
+      .seal {
+        width: 38px;
+        height: 38px;
+      }
+
+      .canvas-toolbar,
+      .canvas-actions,
+      .drawer-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .canvas-toolbar {
+        align-items: start;
+      }
+
+      .canvas-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .canvas-actions .state-dock {
+        grid-column: 1 / -1;
+      }
+
+      .status-pill,
+      .chip {
+        min-height: 44px;
+      }
+
+      .state-dock,
+      .segmented {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .state-dock {
+        display: grid;
+      }
+
+      .canvas-actions .state-dock {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .ghost-button,
+      .state-button {
+        min-height: 44px;
+        padding-inline: 8px;
+      }
+
+      .node {
+        max-width: 144px;
+        min-width: 44px;
+        padding: 7px 9px;
+      }
+
+      .node-name {
+        max-width: 116px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app" id="app">
+    <header class="topbar" aria-label="图谱标题与状态">
+      <div class="brand">
+        <div class="seal" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img">
+            <path d="M5 32c7-6 10-16 17-10 5-10 12-13 21 10" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M8 38c8-3 18-2 32 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".76"></path>
+            <path d="M13 28c5 2 10 2 15 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".52"></path>
+            <circle cx="35" cy="11" r="2.8" fill="currentColor"></circle>
+            <circle cx="40" cy="18" r="1.6" fill="currentColor" opacity=".8"></circle>
+          </svg>
+        </div>
+        <div>
+          <h1 id="wiki-title">研究目的与方向 知识舆图</h1>
+          <p>国风知识库·数字山水图</p>
+        </div>
+      </div>
+      <div class="status-strip">
+        <span class="status-pill"><i class="status-dot"></i>已生成 20 个索引点</span>
+        <span class="status-pill">关系 173 条</span>
+        <span class="status-pill">最近更新 2026-06-05</span>
+        <a class="ghost-button github-button brand__github" href="https://github.com/sdyckjq-lab/llm-wiki-skill" target="_blank" rel="noopener" aria-label="打开 GitHub 项目">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+            <path d="M9 18c-4.51 2-5-2-7-2"></path>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </header>
+
+    <section class="mobile-atlas-preview" aria-label="移动端图谱预览">
+      <div class="preview-copy">
+        <strong>数字山水图谱</strong>
+        <span>20 点 · 173 关系</span>
+      </div>
+      <div class="preview-map" aria-hidden="true"></div>
+    </section>
+
+    <aside class="sidebar" aria-label="文献索引导航">
+      <section class="section">
+        <div class="section-title"><b>文献索引</b></div>
+        <div class="search-box">
+          <input id="search" type="search" autocomplete="off" placeholder="搜索节点、来源或主题">
+          <span aria-hidden="true">⌕</span>
+        </div>
+        <div id="no-results" class="hidden-count">没有匹配结果，清除筛选后可回到完整图谱。</div>
+      </section>
+
+      <section class="section">
+        <div class="section-title"><b>社区</b></div>
+        <div class="nav-list" id="community-list"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-title"><b>聚焦</b></div>
+        <div class="segmented" aria-label="聚焦模式">
+          <button type="button" data-focus="all" aria-pressed="true">全图</button>
+          <button type="button" data-focus="core" aria-pressed="false">核心</button>
+          <button type="button" data-focus="source" aria-pressed="false">来源</button>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title"><b>学习队列</b></div>
+        <div class="queue-card">
+          <div class="queue-metrics">
+            <div class="metric"><span>今日待读</span><b>5</b></div>
+            <div class="metric"><span>已批注</span><b>17</b></div>
+          </div>
+          <div class="queue-list">
+            <div class="note-card">选中节点后可加入学习队列。</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title"><b>推荐起点</b></div>
+        <div class="start-list" id="start-list"></div>
+      </section>
+    </aside>
+
+    <section class="canvas-card" aria-label="知识图谱画布">
+      <div class="canvas-toolbar">
+        <div class="canvas-title">
+          <strong id="canvas-title">知识地图 · 全局视图</strong>
+          <span id="canvas-subtitle">社区地貌、关系路径与批注状态保持同步</span>
+        </div>
+        <div class="canvas-actions">
+          <button class="ghost-button" type="button" id="fit-view">回到全图</button>
+          <button class="ghost-button" type="button" id="toggle-dim">弱化未选中</button>
+          <div class="state-dock" aria-label="数据状态">
+            <button class="state-button" type="button" data-mode="normal" aria-pressed="true">正常</button>
+            <button class="state-button" type="button" data-mode="loading" aria-pressed="false">加载</button>
+            <button class="state-button" type="button" data-mode="empty" aria-pressed="false">空</button>
+            <button class="state-button" type="button" data-mode="error" aria-pressed="false">错误</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="atlas" id="atlas" data-mode="normal">
+        <svg class="graph-svg" viewBox="0 0 1000 680" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <filter id="softGlow">
+              <feGaussianBlur stdDeviation="5" result="blur"></feGaussianBlur>
+              <feMerge>
+                <feMergeNode in="blur"></feMergeNode>
+                <feMergeNode in="SourceGraphic"></feMergeNode>
+              </feMerge>
+            </filter>
+          </defs>
+          <g id="edge-layer"></g>
+        </svg>
+        <div class="mist" aria-hidden="true"></div>
+        <div id="node-layer"></div>
+        <div class="loading-state" role="status" aria-live="polite">
+          <div class="spinner" aria-hidden="true"></div>
+          <p class="state-title">正在铺开知识地图</p>
+          <p class="state-copy">图谱数据已读取，正在整理社区、关系和标签。</p>
+        </div>
+        <div class="empty-state" role="status" aria-live="polite">
+          <p class="state-title">这座知识库还没有图谱</p>
+          <p class="state-copy">消化素材后会自动生成节点、来源和关系。</p>
+        </div>
+        <div class="error-state" role="alert">
+          <p class="state-title">图谱数据没有加载成功</p>
+          <p class="state-copy">请确认本地 graph-data.json 存在且格式完整。</p>
+        </div>
+        <div class="density-notice" id="density-notice">当前视图过密，可搜索或筛选社区。</div>
+      </div>
+
+      <footer class="canvas-footer" aria-label="图谱二级信息">
+        <div class="legend">
+          <div class="footer-label"><span>关系置信度</span><span>说明</span></div>
+          <div class="confidence-list">
+            <span class="confidence"><i></i>直接提取</span>
+            <span class="confidence"><i></i>推断关联</span>
+            <span class="confidence"><i></i>存在歧义</span>
+            <span class="confidence"><i></i>未核实</span>
+          </div>
+        </div>
+        <div class="mini-map" id="minimap" data-collapsed="0">
+          <div class="footer-label"><span>小地图</span><span>方位图</span></div>
+          <svg id="mini-map-svg" viewBox="0 0 160 54" aria-hidden="true">
+            <path d="M8 40 C34 20 54 36 76 22 C98 8 118 24 150 12" fill="none" stroke="#cfc4b1" stroke-width="1.4"></path>
+            <circle cx="28" cy="34" r="3" fill="#315f72"></circle>
+            <circle cx="58" cy="27" r="3" fill="#8b2e24"></circle>
+            <circle cx="90" cy="21" r="3" fill="#4b7564"></circle>
+            <circle cx="124" cy="18" r="3" fill="#b7791f"></circle>
+            <rect class="mini-map-viewport" x="22" y="12" width="76" height="32" rx="5"></rect>
+          </svg>
+        </div>
+        <div class="insight">
+          <div class="footer-label"><span>洞察</span><span>INSIGHT</span></div>
+          <strong id="insight-title">来源节点连接度偏高</strong>
+          <p id="insight-copy">建议从“知识编译”进入，可同时看到方法论、缓存与图谱生成的关系。</p>
+        </div>
+      </footer>
+    </section>
+
+    <aside class="drawer" id="drawer" aria-label="批注札记详情">
+      <header class="drawer-header">
+        <div class="eyebrow" id="drawer-kind"><span class="spark"></span>TOPIC · SELECTED</div>
+        <h2 id="drawer-title">知识编译</h2>
+        <p class="drawer-subtitle" id="drawer-subtitle">方法论 · EXTRACTED · wiki/topics/知识编译.md</p>
+      </header>
+
+      <div class="drawer-body">
+        <section class="drawer-section">
+          <h3>摘要</h3>
+          <div class="summary-card" id="drawer-summary">知识编译强调“整理一次，持续维护”。它连接素材消化、结构化页面、缓存、查询和图谱展示，是 llm-wiki 区别于临时问答的关键。</div>
+        </section>
+
+        <section class="drawer-section">
+          <h3>知识内容</h3>
+          <div class="knowledge-card" id="drawer-content">
+            <p>知识编译把素材、主题、实体和来源串成一张可维护的地图。它不是临时总结，而是让后续查询、图谱和复盘都能复用同一份整理结果。</p>
+            <p>在图谱中，这个节点连接素材消化、缓存、查询和图谱展示，适合作为理解 llm-wiki 工作方式的入口。</p>
+          </div>
+        </section>
+
+        <details class="drawer-section neighbor-section" id="neighbor-details" data-collapsed="1">
+          <summary aria-expanded="false"><span>相邻节点 <small id="drawer-neighbor-count">5 个</small></span></summary>
+          <div class="neighbor-list" id="neighbor-list"></div>
+        </details>
+
+        <section class="drawer-section">
+          <h3>札记</h3>
+          <div class="notes-list">
+            <div class="note-card">批注：适合放在 README 首屏，作为“不是一次性总结”的视觉证明。</div>
+            <div class="note-card">待看：梳理“札记阅读”和“图谱入口”的职责边界。</div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="drawer-actions">
+        <button class="primary-button" type="button" id="queue-action">加入学习队列</button>
+        <button class="ghost-button" type="button" id="source-action">查看来源</button>
+      </footer>
+    </aside>
+  </main>
+
+  <script id="graph-data" type="application/json">
+{
+  "meta": {
+    "build_date": "2026-06-05T06:47:15Z",
+    "wiki_title": "研究目的与方向",
+    "total_nodes": 20,
+    "total_edges": 173,
+    "initial_view": [
+      "GoHumanLoop",
+      "AI Agent 安全审批",
+      "使用GoHumanLoop增强你的Agent人机协同 - LangGraph 中的实践",
+      "Human-in-the-loop",
+      "Agent 人机协同",
+      "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）",
+      "GoHumanLoop-WeWork",
+      "LangGraph",
+      "企业微信",
+      "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）",
+      "API Provider",
+      "LangGraphAdapter",
+      "企业 IM 人机协同",
+      "使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践",
+      "Agent Skill",
+      "CrewAI",
+      "Agent 替代工具型软件",
+      "为了不花那120刀，我把电脑清理软件做成了开源skill",
+      "CleanMyMac",
+      "Codex"
+    ],
+    "degraded": false,
+    "insights_degraded": false
+  },
+  "nodes": [
+    {
+      "id": "AI Agent 安全审批",
+      "label": "AI Agent 安全审批",
+      "type": "entity",
+      "community": "Agent 替代工具型软件",
+      "content": "# AI Agent 安全审批\n\n> 在 Agent 执行高风险动作前加入可记录、可分支的人类审批机制。\n\n## 简介\n\nAI Agent 安全审批关注的是：当 Agent 从“生成建议”进入“真实行动”阶段时，如何通过人工确认降低风险。\n\n## 关键信息\n\n- **类型**：概念\n- **领域**：AI Agent 安全、人机协同、工作流治理\n- **相关概念**：[[GoHumanLoop]]、[[Human-in-the-loop]]、[[LangGraph]]、[[CrewAI]]、[[企业微信]]、[[GoHumanLoop-WeWork]]\n\n## 详细内容\n\n素材 [[使用GoHumanLoop增强你的Agent人机协同 - LangGraph 中的实践]] 使用金融投资作为示例：Agent 先给出投资建议，然后在实际转账投资前请求人工批准。\n\n示例中，`@adapter.require_approval` 被用于两类位置：\n\n- 包装 `human_review` 节点，审核 Agent 生成的投资方案。\n- 包装 `execute_financial_transaction` 函数，在执行交易前确认审批状态。\n\n<!-- confidence: INFERRED -->\n这个模式适用于金融、采购、发布、权限变更等高风险 Agent 行动，因为这些场景需要把自动推理和人工责任边界区分清楚。\n\n素材 [[使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践]] 则把审批点放在 `multiply` 工具函数上，并使用邮件作为审批渠道。审批人按固定格式回复 `Decision: approve` 和理由后，流程继续执行。\n\n素材 [[使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）]] 进一步展示了企业审批系统接入：审批模板、信息模板、审批人、API 回调和反向代理等部署要素共同构成外部审批闭环。\n\n素材 [[使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）]] 补充了运行时路径：LangGraph 节点触发审批后，审批详情进入企业微信，用户异步批准或拒绝，Agent 再根据 `HumanLoopStatus.APPROVED` / `REJECTED` 写回状态。\n\n素材 [[为了不花那120刀，我把电脑清理软件做成了开源skill]] 则展示了个人工具场景中的安全审批：扫描阶段只读，删除动作必须由用户在网页报告中主动点击，并通过二次确认后才执行。\n\n## 不同素材中的观点\n\n- [[使用GoHumanLoop增强你的Agent人机协同 - LangGraph 中的实践]]：安全审批不仅是“是否允许执行”，还可以通过 `execute_on_reject=True` 形成拒绝后的流程分支。\n- [[使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践]]：安全审批可以独立于终端交互，通过邮件 Provider 接入外部审批人。\n- [[使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）]]：安全审批可以进入企业微信这样的组织审批系统，但需要处理模板、身份、回调和部署约束。\n- [[为了不花那120刀，我把电脑清理软件做成了开源skill]]：安全审批也适用于个人电脑自动化，核心是只读扫描、风险分级、可逆操作和二次确认。\n- [[使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）]]：LangGraph 示例把企业微信审批结果写回 Agent 状态，用于控制后续流程。\n\n## 相关页面\n\n- [[GoHumanLoop]]\n- [[Human-in-the-loop]]\n- [[LangGraph]]\n- [[CrewAI]]\n- [[企业微信]]\n- [[GoHumanLoop-WeWork]]\n- [[LangGraphAdapter]]\n- [[Agent Skill]]\n- [[Agent 替代工具型软件]]\n- [[Agent 人机协同]]"
+    },
+    {
+      "id": "API Provider",
+      "label": "API Provider",
+      "type": "entity",
+      "community": "Agent 人机协同",
+      "content": "# API Provider\n\n> GoHumanLoop 对外提供 HumanLoop 能力的统一 API 接口层。\n\n## 简介\n\n在素材 [[使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）]] 中，[[API Provider]] 是 [[GoHumanLoop]] 面向外部审批系统开放的接口层。[[GoHumanLoop-WeWork]] 通过消费这些接口获取审批和信息获取请求，再把它们转交给 [[企业微信]]。在企业微信系列（二）中，APIProvider 出现在 Agent 端代码里，负责把 [[LangGraph]] 节点触发的 HumanLoop 请求发往 GoHumanLoop-WeWork。\n\n## 关键信息\n\n- **类型**：概念 / 接口层\n- **领域**：API 集成、人机协同、审批系统\n- **相关概念**：[[GoHumanLoop]]、[[GoHumanLoop-WeWork]]、[[企业微信]]、[[Human-in-the-loop]]\n\n## 详细内容\n\nAPI Provider 的意义在于把 GoHumanLoop 内部的人机协同请求抽象为可被外部系统消费的接口。这样 Agent 框架不需要直接理解企业微信、邮件或其他协作系统，只需要通过统一 Provider 暴露请求，由外部 Consumer 负责具体渠道适配。\n\nLangGraph 示例中，`APIProvider` 被传入 `DefaultHumanLoopManager`，并配置 `api_base_url`、`api_key` 与 `default_platform=\"wework\"`。这说明 API Provider 不只是服务端抽象，也承担 Agent 运行时到企业微信服务的请求路由。\n\n<!-- confidence: INFERRED -->\n这个抽象把“审批点在哪里触发”和“审批请求通过什么企业系统完成”拆开，是 GoHumanLoop 从开发者本地工具走向企业系统集成的关键边界。\n\n## 不同素材中的观点\n\n- [[使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）]]：API Provider 让 GoHumanLoop-WeWork 可以作为 API Consumer 连接企业微信审批与信息获取。\n- [[使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）]]：APIProvider 在 Agent 端配置企业微信服务地址和认证信息，把 LangGraph 节点中的 HumanLoop 请求发送到 GoHumanLoop-WeWork。\n\n## 相关页面\n\n- [[GoHumanLoop]]\n- [[GoHumanLoop-WeWork]]\n- [[企业微信]]\n- [[LangGraph]]\n- [[LangGraphAdapter]]\n- [[Human-in-the-loop]]\n- [[AI Agent 安全审批]]"
+    },
+    {
+      "id": "Agent Skill",
+      "label": "Agent Skill",
+      "type": "entity",
+      "community": "Agent 替代工具型软件",
+      "content": "# Agent Skill\n\n> 一种把特定任务流程封装给 Agent 调用的能力模块。\n\n## 简介\n\n在素材 [[为了不花那120刀，我把电脑清理软件做成了开源skill]] 中，Agent Skill 被用来封装电脑清理流程：Agent 负责扫描、解释、生成报告和提供清理操作入口，用户负责授权和确认高风险动作。\n\n## 关键信息\n\n- **类型**：概念 / 能力模块\n- **领域**：AI Agent、工具自动化、人机协同\n- **相关概念**：[[Codex]]、[[AI Agent 安全审批]]、[[Agent 替代工具型软件]]\n\n## 详细内容\n\n文章中的电脑清理 skill 包含几个关键设计：\n\n- 通过自然语言触发，例如“帮我看看存储”。\n- 扫描阶段只读，不执行写操作。\n- 生成可交互 HTML 报告。\n- 按绿灯、黄灯、红灯区分清理风险。\n- 删除或移动文件前要求用户主动点击并二次确认。\n\n<!-- confidence: INFERRED -->\n这说明 Agent Skill 不只是脚本集合，更像是把任务理解、环境扫描、风险解释和执行确认打包到同一个可复用工作流里。\n\n## 不同素材中的观点\n\n- [[为了不花那120刀，我把电脑清理软件做成了开源skill]]：Agent Skill 可以替代一部分明确任务型软件，因为它能理解用户需求并根据具体环境生成行动方案。\n\n## 相关页面\n\n- [[Codex]]\n- [[CleanMyMac]]\n- [[AI Agent 安全审批]]\n- [[Agent 替代工具型软件]]"
+    },
+    {
+      "id": "CleanMyMac",
+      "label": "CleanMyMac",
+      "type": "entity",
+      "community": "Agent 替代工具型软件",
+      "content": "# CleanMyMac\n\n> 一款传统 Mac 清理软件，在本文素材中被用作 Agent Skill 的对照对象。\n\n## 简介\n\n在素材 [[为了不花那120刀，我把电脑清理软件做成了开源skill]] 中，作者拿 [[CleanMyMac]] 与自己制作的电脑清理 [[Agent Skill]] 对比，讨论传统工具型软件在 Agent 时代受到的冲击。\n\n## 关键信息\n\n- **类型**：软件\n- **领域**：系统清理、工具型软件\n- **相关概念**：[[Agent Skill]]、[[Codex]]、[[Agent 替代工具型软件]]\n\n## 详细内容\n\n文章中的对比重点不是 CleanMyMac 是否不好用，而是它作为传统软件的局限：\n\n- 它能扫描传统意义上的垃圾文件。\n- 它会给出分类和可清理容量。\n- 但它难以解释每个具体路径的业务含义、删除影响和个性化处理建议。\n- 它也难以像 Agent 一样根据用户自然语言需求扩展扫描目标。\n\n作者认为，Agent 给出的信息更具体、更透明，也更容易按用户环境定制。\n\n## 不同素材中的观点\n\n- [[为了不花那120刀，我把电脑清理软件做成了开源skill]]：CleanMyMac 代表明确功能型软件，而 Agent Skill 代表一种更可解释、更灵活的任务解决方式。\n\n## 相关页面\n\n- [[Agent Skill]]\n- [[Codex]]\n- [[AI Agent 安全审批]]\n- [[Agent 替代工具型软件]]"
+    },
+    {
+      "id": "Codex",
+      "label": "Codex",
+      "type": "entity",
+      "community": "Agent 替代工具型软件",
+      "content": "# Codex\n\n> 一个可执行代码和本地任务的 AI Agent 工具，在本文素材中被用来运行电脑清理 skill。\n\n## 简介\n\n在素材 [[为了不花那120刀，我把电脑清理软件做成了开源skill]] 中，Codex 被用来对 MacBook 做只读存储分析，并运行作者制作的电脑清理 skill。\n\n## 关键信息\n\n- **类型**：工具 / AI Agent\n- **领域**：代码执行、本地自动化、Agent Skill\n- **相关概念**：[[Agent Skill]]、[[AI Agent 安全审批]]、[[Agent 替代工具型软件]]\n\n## 详细内容\n\n素材中的 Codex 承担了两类角色：\n\n- 分析者：扫描电脑存储，识别 B 站离线缓存、Chrome 应用数据、开发环境等大体积占用。\n- 执行环境：运行电脑清理 skill，生成报告并在用户确认后执行清理动作。\n\n作者特别强调，skill 不挑电脑环境和 Agent 工具，并展示了 Mac 与 Windows 上的使用效果。\n\n## 不同素材中的观点\n\n- [[为了不花那120刀，我把电脑清理软件做成了开源skill]]：Codex 可以把传统工具软件的“扫描和建议”能力转化为自然语言驱动的 Agent 工作流。\n\n## 相关页面\n\n- [[Agent Skill]]\n- [[CleanMyMac]]\n- [[AI Agent 安全审批]]\n- [[Agent 替代工具型软件]]"
+    },
+    {
+      "id": "CrewAI",
+      "label": "CrewAI",
+      "type": "entity",
+      "community": "使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践",
+      "content": "# CrewAI\n\n> 一个用于构建 Multi-Agent 应用的 AI Agent 框架。\n\n## 简介\n\n在素材 [[使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践]] 中，CrewAI 被用来构建一个数学任务 Agent，并通过 [[GoHumanLoop]] 在关键工具调用前加入邮件审批。\n\n## 关键信息\n\n- **类型**：框架\n- **领域**：AI Agent、Multi-Agent、工作流编排\n- **相关概念**：[[GoHumanLoop]]、[[Human-in-the-loop]]、[[Agent 人机协同]]、[[AI Agent 安全审批]]\n\n## 详细内容\n\n文章中的 CrewAI 示例包含：\n\n- `Agent`：定义数学教授角色、目标和工具。\n- `Task`：描述需要完成的数学问题。\n- `Crew`：组织 Agent 与任务，并通过 `kickoff()` 启动流程。\n- `@tool`：把 `add` 和 `multiply` 暴露为 Agent 可调用工具。\n\n作者把 `multiply` 视为需要审批的关键步骤，再通过 GoHumanLoop 的邮件 Provider 把审批请求发送给指定审批人。\n\n## 不同素材中的观点\n\n- [[使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践]]：CrewAI 提供 Agent 与工具调用骨架，GoHumanLoop 用于补足更灵活的人工审批能力，尤其是邮件审批渠道。\n\n## 相关页面\n\n- [[GoHumanLoop]]\n- [[Human-in-the-loop]]\n- [[Agent 人机协同]]\n- [[AI Agent 安全审批]]"
+    },
+    {
+      "id": "GoHumanLoop-WeWork",
+      "label": "GoHumanLoop-WeWork",
+      "type": "entity",
+      "community": "Agent 人机协同",
+      "content": "# GoHumanLoop-WeWork\n\n> 一个把 GoHumanLoop 审批和信息获取请求接入企业微信的示例 API Service。\n\n## 简介\n\nGoHumanLoop-WeWork 面向 [[企业微信]] 场景，作为 [[GoHumanLoop]] 的外部 API Consumer，负责获取 HumanLoop 请求，并通过企业微信审批和消息回调完成 [[Human-in-the-loop]] 交互。在企业微信系列（二）中，它进一步成为 [[LangGraph]] Agent 通过 [[API Provider]] 调用的服务端通道。\n\n## 关键信息\n\n- **类型**：服务 / API Consumer\n- **领域**：AI Agent 人机协同、企业微信、审批系统集成\n- **相关概念**：[[GoHumanLoop]]、[[企业微信]]、[[API Provider]]、[[AI Agent 安全审批]]\n\n## 详细内容\n\n素材 [[使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）]] 中，GoHumanLoop-WeWork 的架构位置是：\n\n- [[GoHumanLoop]] 通过 [[API Provider]] 提供统一 HumanLoop API。\n- GoHumanLoop-WeWork 消费这些 API，获取审批和信息获取请求。\n- 服务通过企业微信 WeWork API 与用户的企业微信应用交互。\n- 企业微信回调审批事件后，服务再把结果返回给 HumanLoop 流程。\n\n文章提到 GoHumanLoop-WeWork 使用 Beego 作为 Web 框架，sqlite 作为简单数据存储，go-workwx 作为企业微信 API 实现。\n\n在素材 [[使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）]] 中，GoHumanLoop-WeWork 的角色从“待部署的企业微信服务”延伸为“Agent 运行时的 API 目标”。LangGraph 示例通过 `APIProvider(api_base_url=..., default_platform=\"wework\")` 指向该服务，用来发送人工信息获取和审批请求，并接收企业微信侧的处理结果。\n\n## 不同素材中的观点\n\n- [[使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）]]：GoHumanLoop-WeWork 是把 Agent 人机协同从本地终端、邮件等轻量通道推进到企业微信审批系统的示例服务。\n- [[使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）]]：GoHumanLoop-WeWork 是 LangGraph Agent 端通过 APIProvider 调用的企业微信审批服务。\n\n## 相关页面\n\n- [[GoHumanLoop]]\n- [[企业微信]]\n- [[API Provider]]\n- [[LangGraph]]\n- [[LangGraphAdapter]]\n- [[Human-in-the-loop]]\n- [[AI Agent 安全审批]]\n- [[企业 IM 人机协同]]"
+    },
+    {
+      "id": "GoHumanLoop",
+      "label": "GoHumanLoop",
+      "type": "entity",
+      "community": "Agent 人机协同",
+      "content": "# GoHumanLoop\n\n> 一个用于让 AI Agent 在关键阶段动态请求人类输入的 Python 库。\n\n## 简介\n\nGoHumanLoop 面向 [[Human-in-the-loop]] 场景，帮助 Agent 在批准、反馈、对话等关键节点暂停并请求人类参与。已有素材展示了它和 [[LangGraph]]、[[CrewAI]] 的集成方式，以及通过 [[GoHumanLoop-WeWork]] 接入 [[企业微信]] 的企业系统路径。企业微信系列（二）进一步说明，Agent 端可以通过 [[API Provider]] 与 [[LangGraphAdapter]] 把信息获取和审批节点投递到企业微信。\n\n## 关键信息\n\n- **类型**：工具 / Python 库\n- **领域**：AI Agent 工作流、人机协同、安全审批\n- **相关概念**：[[LangGraph]]、[[CrewAI]]、[[GoHumanLoop-WeWork]]、[[企业微信]]、[[API Provider]]、[[Human-in-the-loop]]、[[Agent 人机协同]]、[[AI Agent 安全审批]]\n\n## 详细内容\n\n在素材 [[使用GoHumanLoop增强你的Agent人机协同 - LangGraph 中的实践]] 中，GoHumanLoop 的核心价值是把人工审批和反馈收集封装成可复用的工作流控制点。在素材 [[使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践]] 中，它进一步体现为对 CrewAI 工具函数的审批封装。\n\n文章提到的能力包括：\n\n- 人类在环控制：让 AI 代理系统暂停并升级决策，提升安全性和信任。\n- 多渠道集成：支持终端、电子邮件、API 控制，并计划支持 LangGraph、CrewAI 等框架。\n- 灵活工作流：把自动推理和人工监督组合起来，用于更可靠的 AI 操作。\n- 跨框架适配：通过 `HumanloopAdapter` 输出审批能力，通过 `Provider` 抽象终端、邮件等交互渠道。\n- 企业系统集成：通过 `API Provider` 让外部服务消费 HumanLoop 请求，再接入企业微信等组织协作系统。\n- 企业微信运行时对接：在 LangGraph 中用 `APIProvider` 指向 GoHumanLoop-WeWork 服务，并通过 `require_info` / `require_approval` 装饰器把人工信息与审批接入状态图节点。\n\n## 不同素材中的观点\n\n- [[使用GoHumanLoop增强你的Agent人机协同 - LangGraph 中的实践]]：把 GoHumanLoop 放在金融投资审批示例中，说明它可以用装饰器把审批、交易确认和反馈收集接入 LangGraph。\n- [[使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践]]：把 GoHumanLoop 放在 CrewAI 工具调用示例中，说明它可以通过邮件审批控制关键工具执行。\n- [[使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）]]：把 GoHumanLoop 放在企业微信集成场景中，说明它可以通过 API Provider 连接企业审批系统。\n- [[使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）]]：把 GoHumanLoop 放在 LangGraph + 企业微信的运行示例中，说明 Agent 工作流如何通过 APIProvider 和 LangGraphAdapter 触发企业微信中的信息获取与审批。\n\n## 相关页面\n\n- [[LangGraph]]\n- [[CrewAI]]\n- [[GoHumanLoop-WeWork]]\n- [[企业微信]]\n- [[API Provider]]\n- [[LangGraphAdapter]]\n- [[Human-in-the-loop]]\n- [[Agent 人机协同]]\n- [[AI Agent 安全审批]]"
+    },
+    {
+      "id": "Human-in-the-loop",
+      "label": "Human-in-the-loop",
+      "type": "entity",
+      "community": "Agent 人机协同",
+      "content": "# Human-in-the-loop\n\n> 在自动化系统的关键节点引入人类判断、审批或反馈的设计模式。\n\n## 简介\n\nHuman-in-the-loop 强调让人类参与 AI Agent 的关键决策环节，尤其适用于高风险、不可完全自动化或需要建立信任的流程。\n\n## 关键信息\n\n- **类型**：概念\n- **领域**：AI Agent、安全控制、人机协同\n- **相关概念**：[[GoHumanLoop]]、[[LangGraph]]、[[CrewAI]]、[[企业微信]]、[[GoHumanLoop-WeWork]]、[[AI Agent 安全审批]]\n\n## 详细内容\n\n在素材 [[使用GoHumanLoop增强你的Agent人机协同 - LangGraph 中的实践]] 中，Human-in-the-loop 体现在三个位置：\n\n1. Agent 生成投资建议后，需要人工审核。\n2. 执行转账投资等敏感操作前，需要人工审批。\n3. 操作完成后，需要收集用户反馈。\n\n在素材 [[使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践]] 中，Human-in-the-loop 体现在工具函数执行前的人工审批：审批人通过邮件收到请求，并通过回复邮件决定关键步骤是否继续。\n\n在素材 [[使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）]] 中，Human-in-the-loop 被扩展到企业微信审批和信息获取流程，重点不再只是插入审批函数，而是把审批请求放进企业协作系统。\n\n在素材 [[使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）]] 中，Human-in-the-loop 被进一步落到 LangGraph 运行时：`require_info` 获取人工补充信息，`require_approval` 获取审批结果，并把这些结果写回 Agent 状态。\n\n<!-- confidence: INFERRED -->\n这种设计把人类判断从一次性确认扩展为贯穿工作流的控制机制，使 Agent 的输出、行动和改进反馈都能被纳入监督。\n\n## 不同素材中的观点\n\n- [[使用GoHumanLoop增强你的Agent人机协同 - LangGraph 中的实践]]：Human-in-the-loop 是 GoHumanLoop 增强 LangGraph 的核心目标。\n- [[使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践]]：Human-in-the-loop 被落到 CrewAI 工具调用层，重点是通过邮件完成异步审批。\n- [[使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）]]：Human-in-the-loop 进入企业微信审批模板、信息模板和回调流程，体现企业级落地要求。\n- [[使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）]]：Human-in-the-loop 通过 LangGraphAdapter 进入 LangGraph 节点，把企业微信中的人工输入和审批结果变成工作流状态。\n\n## 相关页面\n\n- [[GoHumanLoop]]\n- [[LangGraph]]\n- [[CrewAI]]\n- [[企业微信]]\n- [[GoHumanLoop-WeWork]]\n- [[LangGraphAdapter]]\n- [[Agent 人机协同]]\n- [[AI Agent 安全审批]]"
+    },
+    {
+      "id": "LangGraph",
+      "label": "LangGraph",
+      "type": "entity",
+      "community": "Agent 人机协同",
+      "content": "# LangGraph\n\n> 一个用于构建 Agent 状态图和工作流的框架。\n\n## 简介\n\n在素材 [[使用GoHumanLoop增强你的Agent人机协同 - LangGraph 中的实践]] 中，LangGraph 被用来实现投资建议、人工审核、交易处理和反馈收集组成的 Agent Workflow。在素材 [[使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）]] 中，LangGraph 被用来演示如何把获取人工信息和人工审批两个节点接入企业微信。\n\n## 关键信息\n\n- **类型**：框架\n- **领域**：AI Agent、状态图、工作流编排\n- **相关概念**：[[GoHumanLoop]]、[[LangGraphAdapter]]、[[API Provider]]、[[GoHumanLoop-WeWork]]、[[Human-in-the-loop]]、[[Agent 人机协同]]\n\n## 详细内容\n\n文章中的 LangGraph 工作流包含四个节点：\n\n- `agent`：调用 LLM 生成投资建议。\n- `human_review`：人工审核投资方案。\n- `process_transaction`：执行转账投资等高风险操作。\n- `collect_feedback`：收集整个流程的意见反馈。\n\n作者指出，普通 LangGraph 工作流通常可以用 `interrupt` 中断等待用户输入，但审批、反馈和外部系统集成仍需要额外交互流程；GoHumanLoop 的作用就是封装这些人工介入点。\n\n企业微信系列（二）中的 LangGraph 工作流更小：`get_info -> human_approval -> final`。其中 `get_info` 通过 [[LangGraphAdapter]] 获取企业微信中的人工输入，`human_approval` 通过企业微信完成批准或拒绝，再把结果写回 `messages` 状态。\n\n## 不同素材中的观点\n\n- [[使用GoHumanLoop增强你的Agent人机协同 - LangGraph 中的实践]]：LangGraph 提供工作流骨架，GoHumanLoop 负责增强其中的人类审批和反馈能力。\n- [[使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）]]：LangGraph 提供状态图执行模型，GoHumanLoop 通过 APIProvider 和 LangGraphAdapter 把人工信息与审批接入企业微信。\n\n## 相关页面\n\n- [[GoHumanLoop]]\n- [[LangGraphAdapter]]\n- [[GoHumanLoop-WeWork]]\n- [[API Provider]]\n- [[Human-in-the-loop]]\n- [[Agent 人机协同]]\n- [[AI Agent 安全审批]]"
+    },
+    {
+      "id": "LangGraphAdapter",
+      "label": "LangGraphAdapter",
+      "type": "entity",
+      "community": "Agent 人机协同",
+      "content": "# LangGraphAdapter\n\n> GoHumanLoop 中用于把人工信息获取和人工审批能力封装进 LangGraph 节点的适配对象。\n\n## 简介\n\nLangGraphAdapter 是 [[GoHumanLoop]] 面向 [[LangGraph]] 场景的适配层。它把 [[Human-in-the-loop]] 能力包装成节点装饰器，让 Agent 工作流可以在指定节点触发人工信息获取或审批。\n\n## 关键信息\n\n- **类型**：概念 / 框架适配层\n- **领域**：AI Agent 工作流、人机协同、LangGraph 集成\n- **相关概念**：[[GoHumanLoop]]、[[LangGraph]]、[[API Provider]]、[[GoHumanLoop-WeWork]]、[[AI Agent 安全审批]]\n\n## 详细内容\n\n在素材 [[使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）]] 中，LangGraphAdapter 通过 `HumanloopAdapter` 实例体现，核心用法包括：\n\n- `@adapter.require_info`：把“获取人工补充信息”封装成 LangGraph 节点行为。\n- `@adapter.require_approval`：把“关键操作审批”封装成 LangGraph 节点行为。\n- `default_timeout`：为人工响应设置默认等待时间。\n- `with adapter`：在工作流运行期间管理 HumanLoop 生命周期。\n\n<!-- confidence: INFERRED -->\n它的作用是把 LangGraph 的状态图执行模型和 GoHumanLoop 的人工介入模型对齐，使人工参与不只是外部回调，而是可以被 Agent 状态流消费的节点结果。\n\n## 不同素材中的观点\n\n- [[使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）]]：LangGraphAdapter 让 `get_info` 和 `human_approval` 两类人工交互可以直接进入 LangGraph 工作流。\n\n## 相关页面\n\n- [[GoHumanLoop]]\n- [[LangGraph]]\n- [[GoHumanLoop-WeWork]]\n- [[API Provider]]\n- [[Human-in-the-loop]]\n- [[AI Agent 安全审批]]"
+    },
+    {
+      "id": "企业微信",
+      "label": "企业微信",
+      "type": "entity",
+      "community": "Agent 人机协同",
+      "content": "# 企业微信\n\n> 一个企业协作与审批平台，在本文素材中被用作 AI Agent 人机协同的审批和信息获取通道。\n\n## 简介\n\n在素材 [[使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）]] 中，企业微信承担外部审批系统角色：它接收 GoHumanLoop-WeWork 发起的审批或信息获取请求，并通过审批模板、信息模板和事件回调完成企业内的人类参与。\n\n在素材 [[使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）]] 中，企业微信进一步成为 LangGraph Agent 的异步交互界面：审批人可以在企业微信里补充信息、查看审批详情，并批准 Agent 的关键操作。\n\n## 关键信息\n\n- **类型**：平台\n- **领域**：企业协作、审批流程、API 回调\n- **相关概念**：[[GoHumanLoop-WeWork]]、[[GoHumanLoop]]、[[AI Agent 安全审批]]、[[企业 IM 人机协同]]\n\n## 详细内容\n\n文章列出的企业微信准备工作包括：\n\n- 获取企业 ID。\n- 创建企业微信应用，获取应用 ID 和应用 Secret。\n- 开启 API 接收消息，获取 Token 和 EncodingAESKey。\n- 创建审批模板和信息获取模板。\n- 配置创建人、审批人、模板 ID 等参数。\n\n这些配置说明，企业微信接入不是简单发送消息，而是需要把 Agent 审批请求映射到企业微信的应用、模板、审批人和回调机制。\n\n## 不同素材中的观点\n\n- [[使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）]]：企业微信是 GoHumanLoop 外部审批通道的一种企业级落地形式。\n- [[使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）]]：企业微信负责承载 LangGraph 示例运行时的信息输入和审批结果返回。\n\n## 相关页面\n\n- [[GoHumanLoop-WeWork]]\n- [[GoHumanLoop]]\n- [[API Provider]]\n- [[LangGraph]]\n- [[LangGraphAdapter]]\n- [[Human-in-the-loop]]\n- [[AI Agent 安全审批]]\n- [[企业 IM 人机协同]]"
+    },
+    {
+      "id": "Agent 人机协同",
+      "label": "Agent 人机协同",
+      "type": "topic",
+      "community": "Agent 人机协同",
+      "content": "# Agent 人机协同\n\n> 研究 AI Agent 如何在自动推理之外引入人类审批、反馈和责任边界。\n\n## 核心观点\n\n- Agent 人机协同不只是让人“看一眼结果”，而是把人类输入设计成工作流中的明确节点。\n- 在高风险场景中，人工审批应位于敏感动作执行前，而不只是事后反馈。\n- 工具层封装可以降低把审批系统接入 Agent 框架的成本。\n- Provider / Adapter 分层可以把审批渠道和 Agent 框架解耦，让同一套人机协同能力迁移到不同框架。\n- 企业 IM 和审批系统接入让 Agent 人机协同进入组织流程，但也引入身份、模板、回调和部署治理问题。\n- 企业微信系列（二）把“服务端通道”和“Agent 工作流节点”闭合起来，说明人工信息与审批结果可以作为状态图节点结果被后续流程消费。\n\n## 素材汇总\n\n| 素材 | 核心贡献 | 详见 |\n|------|----------|------|\n| 使用GoHumanLoop增强你的Agent人机协同 - LangGraph 中的实践 | 用金融投资示例说明 GoHumanLoop 如何在 LangGraph 中接入人工审核、交易审批和反馈收集 | [[使用GoHumanLoop增强你的Agent人机协同 - LangGraph 中的实践]] |\n| 使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践 | 用 CrewAI 工具调用示例说明 GoHumanLoop 如何通过邮件 Provider 接入关键步骤审批 | [[使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践]] |\n| 使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一） | 用企业微信示例说明 GoHumanLoop 如何通过 API Provider 接入企业审批和信息获取流程 | [[使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）]] |\n| 使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二） | 用 LangGraph 示例说明 Agent 端如何通过 APIProvider 和 LangGraphAdapter 调用企业微信审批服务 | [[使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）]] |\n\n## 关键概念\n\n- [[GoHumanLoop]] — 用于在 Agent 关键阶段动态请求人类输入的 Python 库。\n- [[LangGraph]] — 示例中的 Agent 工作流编排框架。\n- [[CrewAI]] — 示例中的 Multi-Agent 框架。\n- [[GoHumanLoop-WeWork]] — 企业微信场景下的 GoHumanLoop API Consumer。\n- [[企业微信]] — 示例中的企业审批和信息获取通道。\n- [[API Provider]] — GoHumanLoop 对外暴露 HumanLoop 请求的接口层。\n- [[LangGraphAdapter]] — 把人工信息获取和审批能力封装进 LangGraph 节点的适配对象。\n- [[Human-in-the-loop]] — 在关键决策点引入人类判断的设计模式。\n- [[AI Agent 安全审批]] — 高风险动作执行前的人工确认机制。\n\n## 未解决的问题\n\n- GoHumanLoop 与 LangGraph 原生 `interrupt` 在复杂工作流中的边界如何划分？\n- GoHumanLoop 与 CrewAI 原生终端输入、webhook 的边界如何划分？\n- 多人审批、超时回退和审批审计日志在生产环境中如何设计？\n- 终端 Provider 之外的邮件、API 或企业 IM 审批渠道如何接入？\n- 企业微信这类组织审批系统中的权限、回调、幂等和审计如何与 Agent 状态机对齐？\n- 企业微信异步审批结果回到 LangGraph 状态后，如何处理超时、重试和并发审批？\n\n## 相关页面\n\n- [[GoHumanLoop]]\n- [[LangGraph]]\n- [[CrewAI]]\n- [[企业 IM 人机协同]]\n- [[GoHumanLoop-WeWork]]\n- [[企业微信]]\n- [[API Provider]]\n- [[LangGraphAdapter]]\n- [[Human-in-the-loop]]\n- [[AI Agent 安全审批]]"
+    },
+    {
+      "id": "Agent 替代工具型软件",
+      "label": "Agent 替代工具型软件",
+      "type": "topic",
+      "community": "Agent 替代工具型软件",
+      "content": "# Agent 替代工具型软件\n\n> 研究 Agent 和 Skill 如何冲击传统明确功能型软件。\n\n## 核心观点\n\n- 很多工具型软件本质是在把用户意图翻译成对系统文件、格式或流程的操作。\n- Agent 能直接理解自然语言需求，并根据用户环境生成定制化分析和行动建议。\n- 传统软件的固定规则和固定 UI，会被 Agent 的上下文理解、解释能力和可组合 skill 冲击。\n- 高风险工具场景不能只追求自动执行，必须把只读扫描、风险分级、可逆操作和用户确认设计进去。\n\n## 素材汇总\n\n| 素材 | 核心贡献 | 详见 |\n|------|----------|------|\n| 为了不花那120刀，我把电脑清理软件做成了开源skill | 用电脑清理案例说明 Agent Skill 如何在透明度、个性化和安全确认上挑战传统清理软件 | [[为了不花那120刀，我把电脑清理软件做成了开源skill]] |\n\n## 关键概念\n\n- [[Agent Skill]] — 把特定任务封装给 Agent 调用的能力模块。\n- [[Codex]] — 示例中运行存储扫描和清理 skill 的 Agent 工具。\n- [[CleanMyMac]] — 示例中的传统清理软件对照对象。\n- [[AI Agent 安全审批]] — 高风险操作前的用户确认机制。\n\n## 未解决的问题\n\n- 哪些工具型软件最容易被 Agent Skill 替代？\n- Agent Skill 的安全边界、权限模型和可回滚机制应如何标准化？\n- 当 skill 可以快速生成时，软件产品的护城河会转向数据、分发、品牌还是工作流？\n\n## 相关页面\n\n- [[Agent Skill]]\n- [[Codex]]\n- [[CleanMyMac]]\n- [[AI Agent 安全审批]]"
+    },
+    {
+      "id": "企业 IM 人机协同",
+      "label": "企业 IM 人机协同",
+      "type": "topic",
+      "community": "Agent 人机协同",
+      "content": "# 企业 IM 人机协同\n\n> 研究如何把 AI Agent 的审批、反馈和信息获取请求接入企业 IM 与审批系统。\n\n## 核心观点\n\n- 企业 IM 接入让 Human-in-the-loop 从开发者终端走向真实组织流程。\n- Agent 审批请求需要映射到企业系统中的应用、模板、审批人、回调和权限配置。\n- API Provider / API Consumer 分层有助于把 Agent 框架和企业协作平台解耦。\n- Agent 端还需要适配器把企业 IM 的异步反馈转换成工作流状态，例如 LangGraph 节点中的人工信息和审批结果。\n\n## 素材汇总\n\n| 素材 | 核心贡献 | 详见 |\n|------|----------|------|\n| 使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一） | 介绍 GoHumanLoop-WeWork 如何连接 GoHumanLoop API Provider 与企业微信审批/信息获取流程 | [[使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）]] |\n| 使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二） | 介绍 LangGraph Agent 如何通过 APIProvider 和 LangGraphAdapter 调用 GoHumanLoop-WeWork，在企业微信中完成信息输入和审批 | [[使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）]] |\n\n## 关键概念\n\n- [[GoHumanLoop-WeWork]] — 企业微信场景下的 GoHumanLoop API Consumer。\n- [[企业微信]] — 承载审批模板、信息模板和事件回调的企业协作平台。\n- [[API Provider]] — GoHumanLoop 对外提供 HumanLoop 请求的接口层。\n- [[LangGraphAdapter]] — 把企业微信侧的人工反馈接回 LangGraph 节点状态。\n- [[AI Agent 安全审批]] — Agent 高风险动作前的人工确认机制。\n\n## 未解决的问题\n\n- 企业微信审批结果如何回写到 Agent 执行状态，并保证幂等和审计？\n- 多审批人、超时、撤回和拒绝分支在 Agent 工作流中如何建模？\n- 企业 IM 审批与邮件、终端、API 等通道如何统一治理？\n- Agent 工作流中的节点超时与企业 IM 审批超时是否应该共用同一套策略？\n\n## 相关页面\n\n- [[Agent 人机协同]]\n- [[GoHumanLoop]]\n- [[GoHumanLoop-WeWork]]\n- [[企业微信]]\n- [[API Provider]]\n- [[LangGraph]]\n- [[LangGraphAdapter]]\n- [[AI Agent 安全审批]]"
+    },
+    {
+      "id": "为了不花那120刀，我把电脑清理软件做成了开源skill",
+      "label": "为了不花那120刀，我把电脑清理软件做成了开源skill",
+      "type": "source",
+      "community": "Agent 替代工具型软件",
+      "content": "# 为了不花那120刀，我把电脑清理软件做成了开源skill\n\n> 作者用一个电脑清理 [[Agent Skill]] 的案例说明，[[Codex]] 这类 Agent 可以把传统工具型软件的“扫描、解释、建议、执行”能力拆成可审计、可定制的人机协同流程。\n\n## 基本信息\n\n- **来源类型**：微博\n- **作者**：数字生命卡兹克\n- **原文位置**：raw/weibo/2026-06-02-agent-cleaner-skill.md\n- **原始链接**：https://weibo.com/5700099573/R2g1CoX6c\n- **消化日期**：2026-06-02\n- **图片引用**：18 张，已下载到 `raw/assets/`\n- **相关仓库**：https://github.com/KKKKhazix/khazix-skills\n\n## 核心观点\n\n1. **Agent Skill 可以把明确任务型软件变成可生成、可定制的能力模块**：作者把 Mac / Windows 电脑清理需求做成开源 skill，用 Agent 完成扫描、解释和清理建议。\n2. **Agent 的优势不只是执行命令，而是解释上下文**：相比传统清理软件只显示“用户缓存文件”，Agent 报告会给出具体路径、大小、类型、用途、删除影响和建议操作。\n3. **安全边界需要内置到交互设计里**：该 skill 扫描阶段只读；真正删除必须由用户在报告页面主动点击，并经过二次确认。\n4. **三色分级是人机协同的关键产品化设计**：绿灯可放心清理，黄灯需要用户判断，红灯明确跳过，降低普通用户面对系统文件时的不确定感。\n5. **传统工具型软件会被 Agent + Skill 冲击**：作者认为很多执行明确任务的软件，本质是人与机器之间的翻译层，而 Agent 正在填平这道沟通鸿沟。\n\n## 关键概念\n\n- [[Agent Skill]]\n- [[Codex]]\n- [[CleanMyMac]]\n- [[AI Agent 安全审批]]\n- [[Agent 替代工具型软件]]\n\n## 与其他素材的关联\n\n- 与 GoHumanLoop 系列素材的共同点：都强调 AI Agent 不能只追求自动化，还要把人类确认、审批或判断设计进关键步骤。\n- 差异在于：GoHumanLoop 系列关注 Agent 工作流中的外部审批和企业协同；本素材关注个人电脑工具场景中，Agent Skill 如何替代传统工具型软件。\n\n## 原文精彩摘录\n\n> AI时代，Agent对于传统应用的冲击。\n\n> 整个skill全程只读，扫描阶段禁止任何写操作。只有你在报告页面上主动点了删除之类按钮，浏览器弹出确认框，你再点一次确认，才会真正执行清理操作。\n\n> 那些曾经靠一个明确功能养活团队的软件公司，它们面对的竞争对手已经不是另一家软件公司了，而是用户手里的一条prompt，是Agent的一个skill。\n\n## 实现脉络\n\n文章中的电脑清理 skill 可以概括为：\n\n1. 用户用自然语言触发存储分析。\n2. Agent 请求权限并进行只读扫描。\n3. 系统生成可交互 HTML 报告，包括磁盘总览、占用排行和执行建议。\n4. 报告按绿灯、黄灯、红灯区分清理风险。\n5. 绿灯项支持移到废纸篓或直接删除，且需要二次确认。\n6. 黄灯项要求用户自行查看后判断。\n7. 红灯项解释为什么不能动，并跳过清理。\n\n<!-- confidence: INFERRED -->\n这篇素材的关键启发是：Agent Skill 的产品价值不在于“替用户点删除”，而在于把系统底层状态解释成用户可理解、可确认、可回滚的行动界面。\n\n## 相关页面\n\n- [[Agent Skill]]\n- [[Codex]]\n- [[CleanMyMac]]\n- [[AI Agent 安全审批]]\n- [[Agent 替代工具型软件]]"
+    },
+    {
+      "id": "使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践",
+      "label": "使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践",
+      "type": "source",
+      "community": "使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践",
+      "content": "# 使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践\n\n> 文章用一个 [[CrewAI]] 数学工具调用示例演示 [[GoHumanLoop]] 如何通过邮件审批，把人工批准接入 Agent 的关键工具执行步骤。\n\n## 基本信息\n\n- **来源类型**：知乎文章\n- **原文位置**：raw/zhihu/2026-06-02-gohumanloop-crewai.md\n- **原始链接**：https://zhuanlan.zhihu.com/p/1928959362552014309\n- **消化日期**：2026-06-02\n- **图片引用**：5 张，已下载到 `raw/assets/`\n\n## 核心观点\n\n1. **GoHumanLoop 可以把 CrewAI 工具调用改造成审批节点**：文章把 `multiply` 视为关键步骤，审批通过后才继续执行，说明人工介入可以落到具体工具函数层面。\n2. **CrewAI 原生 Human-in-the-loop 能力存在场景限制**：作者提到 CrewAI 支持终端输入和 webhook，但认为这两种方式不够灵活，难以满足邮件审批场景。\n3. **EmailProvider 把审批渠道从 Agent 框架中解耦出来**：审批人通过邮件接收请求，并按固定格式回复 `approve` 或拒绝理由，由 GoHumanLoop 负责把外部回复带回执行流程。\n4. **HumanloopAdapter 是跨框架适配层**：文章说明 `HumanloopAdapter` 可适配 LangGraph、CrewAI 等不同 Agent 框架，负责对外输出 GoHumanLoop 的审批能力。\n5. **这篇文章补齐了 GoHumanLoop 的 CrewAI 侧实践**：与 LangGraph 示例相比，本篇更强调工具函数级审批和邮件 Provider 的落地方式。\n\n## 关键概念\n\n- [[GoHumanLoop]]\n- [[CrewAI]]\n- [[Human-in-the-loop]]\n- [[Agent 人机协同]]\n- [[AI Agent 安全审批]]\n\n## 与其他素材的关联\n\n- 与 [[使用GoHumanLoop增强你的Agent人机协同 - LangGraph 中的实践]] 形成对照：前者展示状态图节点中的人工审批与反馈收集，本篇展示 CrewAI 工具调用中的邮件审批。\n- 两篇文章共同说明 [[GoHumanLoop]] 的设计目标不是替代 Agent 框架，而是通过 Provider 和 Adapter 把人工审批能力接入不同框架。\n\n## 原文精彩摘录\n\n> `GoHumanLoop`：是一个Python库，使AI Agent能够在关键阶段动态请求人类输入（批准/反馈/对话）。\n\n> 目前 CrewAI 框架中，支持两种方式：终端输入、webhook。\n\n> `EmailProvider` 是`GoHumanLoop`提供的对外审批、请求等的服务，专门用于邮件场景。\n\n## 实现脉络\n\n文章中的示例可以概括为：\n\n1. 定义一个 CrewAI Agent，并注册 `add`、`multiply` 两个工具。\n2. 将 `multiply` 设为需要审批的关键步骤。\n3. 使用 `EmailProvider` 发出审批邮件。\n4. 审批人在邮件中按格式回复 `Decision: approve` 和理由。\n5. GoHumanLoop 接收审批结果后，把结果带回 CrewAI 工具执行流程。\n\n<!-- confidence: INFERRED -->\n这个示例的重点不是数学计算，而是展示“关键工具调用前审批”的 Agent 安全模式：当工具调用可能产生真实后果时，审批渠道、审批格式和执行继续条件都应被显式设计。\n\n## 相关页面\n\n- [[GoHumanLoop]]\n- [[CrewAI]]\n- [[Human-in-the-loop]]\n- [[Agent 人机协同]]\n- [[AI Agent 安全审批]]"
+    },
+    {
+      "id": "使用GoHumanLoop增强你的Agent人机协同 - LangGraph 中的实践",
+      "label": "使用GoHumanLoop增强你的Agent人机协同 - LangGraph 中的实践",
+      "type": "source",
+      "community": "使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践",
+      "content": "# 使用GoHumanLoop增强你的Agent人机协同 - LangGraph 中的实践\n\n> 文章用一个金融投资审批场景演示 [[GoHumanLoop]] 如何把人工审批、反馈收集和敏感操作确认接入 [[LangGraph]] 工作流。\n\n## 基本信息\n\n- **来源类型**：知乎文章\n- **原文位置**：raw/zhihu/2026-06-01-gohumanloop-langgraph.md\n- **原始链接**：https://zhuanlan.zhihu.com/p/1927682387803891043\n- **消化日期**：2026-06-01\n- **图片引用**：6 张，已下载到 `raw/assets/`\n\n## 核心观点\n\n1. **GoHumanLoop 用装饰器把人工介入点嵌入 Agent 工作流**：文章展示了 `require_approval` 和 `require_info` 两类装饰器，分别用于人工审批和收集反馈。\n2. **LangGraph 的普通中断需要额外交互流程**：作者认为仅用 LangGraph 的 `interrupt` 等机制时，还需要自行编写审批和输入交互，而 GoHumanLoop 可以把这部分封装为外部审批系统接口。\n3. **高风险动作应在执行前显式审批**：示例把金融投资建议、转账执行和流程反馈拆成多个节点，并在人工审核和交易执行处加入审批控制。\n4. **HumanLoopManager 和 Provider 分离了审批管理与交互渠道**：`DefaultHumanLoopManager` 负责管理审批方式，示例中的 `TerminalProvider` 负责通过终端收集审批信息。\n5. **拒绝审批也可以成为流程分支的一部分**：`execute_on_reject=True` 允许拒绝后继续执行自定义逻辑，例如返回 Agent 重新生成方案，而不是直接让整个工作流异常终止。\n\n## 关键概念\n\n- [[GoHumanLoop]]\n- [[LangGraph]]\n- [[Human-in-the-loop]]\n- [[Agent 人机协同]]\n- [[AI Agent 安全审批]]\n\n## 与其他素材的关联\n\n- 这是当前知识库中第一篇关于 Agent 人机协同和 LangGraph 控制流的素材，可作为后续比较 LangGraph 原生中断、审批系统和外部人工反馈机制的基础资料。\n\n## 原文精彩摘录\n\n> `GoHumanLoop`：是一个Python库，使AI Agent能够在关键阶段动态请求人类输入（批准/反馈/对话）。\n\n> 正常使用 `LangGraph` 一般只能通过 `interrupt` 来中断流程，**等待用户信息输入（需要额外编写各种交互流程）**，然后继续流程。\n\n> `require_approval` 是专门用于审批的装饰器， `execute_on_reject`是即使拒绝了还能继续执行，方便让 Agent 继续执行拒绝操作的流程，否则直接抛出异常，停止整个工作流。\n\n## 实现脉络\n\n文章中的工作流可以概括为：\n\n1. `agent` 节点生成投资建议。\n2. `human_review` 节点通过人工审批决定进入交易还是返回 Agent 重写。\n3. `process_transaction` 节点执行需要审批的金融交易。\n4. `collect_feedback` 节点通过 `require_info` 收集用户反馈并结束流程。\n\n<!-- confidence: INFERRED -->\n这个示例体现的设计重点不是金融交易本身，而是把“建议生成、人工审核、敏感执行、反馈收集”拆成可审计的 Agent 工作流阶段。\n\n## 相关页面\n\n- [[GoHumanLoop]]\n- [[LangGraph]]\n- [[Human-in-the-loop]]\n- [[Agent 人机协同]]\n- [[AI Agent 安全审批]]"
+    },
+    {
+      "id": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）",
+      "label": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）",
+      "type": "source",
+      "community": "Agent 人机协同",
+      "content": "# 使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）\n\n> 文章介绍 [[GoHumanLoop-WeWork]] 如何作为 [[GoHumanLoop]] 的企业微信 API Service，把 AI Agent 的审批和信息获取请求接入 [[企业微信]]。\n\n## 基本信息\n\n- **来源类型**：知乎文章\n- **原文位置**：raw/zhihu/2026-06-02-gohumanloop-wework.md\n- **原始链接**：https://zhuanlan.zhihu.com/p/1929835908267480384\n- **消化日期**：2026-06-02\n- **图片引用**：11 张，已下载到 `raw/assets/`\n\n## 核心观点\n\n1. **GoHumanLoop-WeWork 是企业微信场景的外部审批服务**：它不是新的 Agent 框架，而是对接 GoHumanLoop API Provider 的 API Consumer，用企业微信完成审批和信息获取。\n2. **API Provider / API Consumer 分离了 Agent 框架与企业系统**：GoHumanLoop 提供统一 API，GoHumanLoop-WeWork 消费审批请求，再通过企业微信 API 与用户应用交互。\n3. **企业微信审批接入需要组织与应用配置前置准备**：文章列出企业 ID、应用 ID、应用 Secret、Token、EncodingAESKey、审批模板 ID、信息模板 ID、审批人等配置项。\n4. **审批模板和信息获取模板承担不同 Human-in-the-loop 任务**：审批模板用于同意/拒绝类控制，信息获取模板用于收集补充信息。\n5. **部署约束体现企业级集成复杂度**：服务支持手动部署和 Docker 部署，但企业微信 API 接收消息还涉及同主体服务器、备案域名和反向代理配置。\n\n## 关键概念\n\n- [[GoHumanLoop]]\n- [[GoHumanLoop-WeWork]]\n- [[企业微信]]\n- [[API Provider]]\n- [[Human-in-the-loop]]\n- [[AI Agent 安全审批]]\n- [[Agent 人机协同]]\n- [[企业 IM 人机协同]]\n\n## 与其他素材的关联\n\n- 与 [[使用GoHumanLoop增强你的Agent人机协同 - LangGraph 中的实践]]、[[使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践]] 相比，本篇关注点从“框架内如何插入审批点”转向“审批请求如何进入企业协作系统”。\n- 三篇素材共同形成 GoHumanLoop 的能力链条：框架适配（LangGraph / CrewAI）→ 通道抽象（Provider / Adapter）→ 企业系统集成（企业微信）。\n\n## 原文精彩摘录\n\n> `GoHumanLoop`：是一个Python库，使AI Agent能够在关键阶段动态请求人类输入（批准/反馈/对话）。\n\n> `gohumanloop-wework`实现了`API Consumer`的功能，通过`API Provider`来获取审批相关的信息。\n\n> `gohumanloop-wework`提供两大类接口，一个对接`GoHumanLoop`的 API Provider 的`HumanLoop`接口。另一个是获取 API Key 的接口，方便安全认证。\n\n## 实现脉络\n\n文章中的部署准备可以概括为：\n\n1. 准备企业微信和企业微信应用。\n2. 在应用中开启 API 接收消息，获取 Token 和 EncodingAESKey。\n3. 创建审批模板和信息获取模板，记录模板 ID。\n4. 配置 GoHumanLoop-WeWork 的企业 ID、应用 ID、Secret、模板 ID、审批人等参数。\n5. 通过手动编译或 Docker 部署服务。\n6. 配置 Nginx 反向代理，把企业微信回调和 API 路由转发到服务。\n\n<!-- confidence: INFERRED -->\n这篇文章的关键价值在于把 Human-in-the-loop 从“开发者本地交互”推进到“企业协作系统中的可操作审批流”，也暴露了企业级 Agent 审批落地时必须处理的身份、模板、回调和部署约束。\n\n## 相关页面\n\n- [[GoHumanLoop]]\n- [[GoHumanLoop-WeWork]]\n- [[企业微信]]\n- [[API Provider]]\n- [[Human-in-the-loop]]\n- [[AI Agent 安全审批]]\n- [[Agent 人机协同]]\n- [[企业 IM 人机协同]]"
+    },
+    {
+      "id": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）",
+      "label": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）",
+      "type": "source",
+      "community": "Agent 人机协同",
+      "content": "# 使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）\n\n> 文章用一个最小化 [[LangGraph]] 示例说明，[[GoHumanLoop]] 可以通过 [[API Provider]] 对接 [[GoHumanLoop-WeWork]]，把 Agent 的信息获取和人工审批流程接入 [[企业微信]]。\n\n## 基本信息\n\n- **来源类型**：知乎文章\n- **原文位置**：raw/zhihu/2026-06-05-gohumanloop-wework-langgraph.md\n- **原始链接**：https://zhuanlan.zhihu.com/p/1930600292367466591\n- **消化日期**：2026-06-05\n- **图片引用**：6 张，已下载到 `raw/assets/`\n- **备注**：原文示例中出现的 API Key 已在 raw 素材中脱敏。\n\n## 核心观点\n\n1. **企业微信集成需要同时打通服务端和 Agent 端**：上一篇素材介绍 [[GoHumanLoop-WeWork]] 的服务端配置，本篇补上 [[LangGraph]] Agent 内如何使用 [[GoHumanLoop]] 调用该服务。\n2. **APIProvider 是 Agent 与企业微信服务之间的桥**：示例通过 `DefaultHumanLoopManager(APIProvider(...))` 把 HumanLoop 请求发送到企业微信侧部署的 GoHumanLoop-WeWork 服务，并接收审批结果。\n3. **LangGraphAdapter 把人工信息和审批封装为节点装饰器**：`require_info` 负责获取人工补充信息，`require_approval` 负责审批关键操作，让人工参与成为工作流节点行为的一部分。\n4. **企业微信让 Human-in-the-loop 从同步交互走向异步组织流程**：审批人可以在企业微信中补充信息、批准或拒绝 Agent 操作，Agent 再把结果写回状态继续执行。\n5. **示例说明 GoHumanLoop 的跨层抽象正在成形**：框架层是 LangGraph，协同层是 GoHumanLoop，企业通道层是 GoHumanLoop-WeWork 与企业微信。\n\n## 关键概念\n\n- [[GoHumanLoop]]\n- [[GoHumanLoop-WeWork]]\n- [[LangGraph]]\n- [[LangGraphAdapter]]\n- [[API Provider]]\n- [[企业微信]]\n- [[Human-in-the-loop]]\n- [[AI Agent 安全审批]]\n- [[Agent 人机协同]]\n- [[企业 IM 人机协同]]\n\n## 与其他素材的关联\n\n- 与 [[使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）]] 是上下篇关系：前者关注企业微信应用、模板、回调和服务部署，本篇关注 Agent 框架代码如何调用这个企业微信服务。\n- 与 [[使用GoHumanLoop增强你的Agent人机协同 - LangGraph 中的实践]] 同属 LangGraph 场景，但本篇把 Provider 从较通用的审批通道推进到企业微信 API 服务。\n- 与 [[使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践]] 形成对照：CrewAI 示例偏工具调用审批，本篇偏状态图节点中的信息获取和审批。\n\n## 原文精彩摘录\n\n> 今天我们就一起看一下在 AI Agent 框架中如何使用`GoHumanLoop`库与`GoHumanLoop-WeWork`对接，彻底打通 AI Agent 到企业微信的审批流程！\n\n> 这个`APIProvider`就是对接到企业微信中部署的`GoHumanLoop-WeWork`服务。用来发送请求和接收审批结果\n\n> `LangGraphAdapter`定义了适配`LangGraph`框架的适配对象，该对象的两个装饰器方法分别来封装到各自的节点中来说实现控制节点获取信息和审批操作。\n\n## 实现脉络\n\n文章中的最小化流程可以概括为：\n\n1. 在 LangGraph 中定义包含 `messages` 的状态。\n2. 用 `APIProvider` 指向已部署的 GoHumanLoop-WeWork API，并设置默认平台为 `wework`。\n3. 创建 `HumanloopAdapter`，设置默认超时时间。\n4. 用 `@adapter.require_info` 包装获取人工信息的节点。\n5. 用 `@adapter.require_approval` 包装需要人工审批的节点。\n6. 构建 `get_info -> human_approval -> final` 的状态图。\n7. 运行工作流后，在企业微信中补充信息并完成审批。\n\n<!-- confidence: INFERRED -->\n这篇文章的关键价值在于把「企业微信服务端集成」和「Agent 工作流节点」闭合起来：GoHumanLoop 不只负责暂停 Agent，还通过 Provider/Adapter 抽象把暂停点投递到企业 IM 审批流程中。\n\n## 相关页面\n\n- [[GoHumanLoop]]\n- [[GoHumanLoop-WeWork]]\n- [[LangGraph]]\n- [[LangGraphAdapter]]\n- [[API Provider]]\n- [[企业微信]]\n- [[Human-in-the-loop]]\n- [[AI Agent 安全审批]]\n- [[Agent 人机协同]]\n- [[企业 IM 人机协同]]"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "AI Agent 安全审批",
+      "to": "GoHumanLoop",
+      "type": "EXTRACTED",
+      "weight": 0.895,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.684,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e2",
+      "from": "AI Agent 安全审批",
+      "to": "Human-in-the-loop",
+      "type": "EXTRACTED",
+      "weight": 0.877,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.632,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e3",
+      "from": "AI Agent 安全审批",
+      "to": "LangGraph",
+      "type": "EXTRACTED",
+      "weight": 0.675,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.526,
+        "source_overlap": 0.5,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e4",
+      "from": "AI Agent 安全审批",
+      "to": "CrewAI",
+      "type": "EXTRACTED",
+      "weight": 0.737,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.211,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e5",
+      "from": "AI Agent 安全审批",
+      "to": "企业微信",
+      "type": "EXTRACTED",
+      "weight": 0.807,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.421,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e6",
+      "from": "AI Agent 安全审批",
+      "to": "GoHumanLoop-WeWork",
+      "type": "EXTRACTED",
+      "weight": 0.842,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.526,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e7",
+      "from": "AI Agent 安全审批",
+      "to": "使用GoHumanLoop增强你的Agent人机协同 - LangGraph 中的实践",
+      "type": "EXTRACTED",
+      "weight": 0.323,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.368,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e8",
+      "from": "AI Agent 安全审批",
+      "to": "使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践",
+      "type": "EXTRACTED",
+      "weight": 0.305,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.316,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e9",
+      "from": "AI Agent 安全审批",
+      "to": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）",
+      "type": "EXTRACTED",
+      "weight": 0.34,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.421,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e10",
+      "from": "AI Agent 安全审批",
+      "to": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）",
+      "type": "EXTRACTED",
+      "weight": 0.358,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.474,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e11",
+      "from": "AI Agent 安全审批",
+      "to": "为了不花那120刀，我把电脑清理软件做成了开源skill",
+      "type": "EXTRACTED",
+      "weight": 0.27,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.211,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e12",
+      "from": "AI Agent 安全审批",
+      "to": "LangGraphAdapter",
+      "type": "EXTRACTED",
+      "weight": 0.825,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.474,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e13",
+      "from": "AI Agent 安全审批",
+      "to": "Agent Skill",
+      "type": "EXTRACTED",
+      "weight": 0.737,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.211,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e14",
+      "from": "AI Agent 安全审批",
+      "to": "Agent 替代工具型软件",
+      "type": "EXTRACTED",
+      "weight": 0.737,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.211,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e15",
+      "from": "AI Agent 安全审批",
+      "to": "Agent 人机协同",
+      "type": "EXTRACTED",
+      "weight": 0.825,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.474,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e16",
+      "from": "API Provider",
+      "to": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）",
+      "type": "EXTRACTED",
+      "weight": 0.422,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.667,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e17",
+      "from": "API Provider",
+      "to": "GoHumanLoop",
+      "type": "EXTRACTED",
+      "weight": 0.857,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.571,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e18",
+      "from": "API Provider",
+      "to": "GoHumanLoop-WeWork",
+      "type": "EXTRACTED",
+      "weight": 0.909,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.727,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e19",
+      "from": "API Provider",
+      "to": "企业微信",
+      "type": "EXTRACTED",
+      "weight": 0.889,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.667,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e20",
+      "from": "API Provider",
+      "to": "LangGraph",
+      "type": "EXTRACTED",
+      "weight": 0.712,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.636,
+        "source_overlap": 0.5,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e21",
+      "from": "API Provider",
+      "to": "Human-in-the-loop",
+      "type": "EXTRACTED",
+      "weight": 0.872,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.615,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e22",
+      "from": "API Provider",
+      "to": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）",
+      "type": "EXTRACTED",
+      "weight": 0.433,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.7,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e23",
+      "from": "API Provider",
+      "to": "LangGraphAdapter",
+      "type": "EXTRACTED",
+      "weight": 0.9,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.7,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e24",
+      "from": "API Provider",
+      "to": "AI Agent 安全审批",
+      "type": "EXTRACTED",
+      "weight": 0.825,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.474,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e25",
+      "from": "Agent Skill",
+      "to": "为了不花那120刀，我把电脑清理软件做成了开源skill",
+      "type": "EXTRACTED",
+      "weight": 0.467,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.8,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e26",
+      "from": "Agent Skill",
+      "to": "Codex",
+      "type": "EXTRACTED",
+      "weight": 0.867,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.6,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e27",
+      "from": "Agent Skill",
+      "to": "AI Agent 安全审批",
+      "type": "EXTRACTED",
+      "weight": 0.737,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.211,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e28",
+      "from": "Agent Skill",
+      "to": "Agent 替代工具型软件",
+      "type": "EXTRACTED",
+      "weight": 0.933,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.8,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e29",
+      "from": "Agent Skill",
+      "to": "CleanMyMac",
+      "type": "EXTRACTED",
+      "weight": 0.867,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.6,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e30",
+      "from": "CleanMyMac",
+      "to": "为了不花那120刀，我把电脑清理软件做成了开源skill",
+      "type": "EXTRACTED",
+      "weight": 0.4,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.6,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e31",
+      "from": "CleanMyMac",
+      "to": "Agent Skill",
+      "type": "EXTRACTED",
+      "weight": 0.867,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.6,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e32",
+      "from": "CleanMyMac",
+      "to": "Codex",
+      "type": "EXTRACTED",
+      "weight": 0.917,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.75,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e33",
+      "from": "CleanMyMac",
+      "to": "Agent 替代工具型软件",
+      "type": "EXTRACTED",
+      "weight": 0.867,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.6,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e34",
+      "from": "CleanMyMac",
+      "to": "AI Agent 安全审批",
+      "type": "EXTRACTED",
+      "weight": 0.737,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.211,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e35",
+      "from": "Codex",
+      "to": "为了不花那120刀，我把电脑清理软件做成了开源skill",
+      "type": "EXTRACTED",
+      "weight": 0.4,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.6,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e36",
+      "from": "Codex",
+      "to": "Agent Skill",
+      "type": "EXTRACTED",
+      "weight": 0.867,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.6,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e37",
+      "from": "Codex",
+      "to": "AI Agent 安全审批",
+      "type": "EXTRACTED",
+      "weight": 0.737,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.211,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e38",
+      "from": "Codex",
+      "to": "Agent 替代工具型软件",
+      "type": "EXTRACTED",
+      "weight": 0.867,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.6,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e39",
+      "from": "Codex",
+      "to": "CleanMyMac",
+      "type": "EXTRACTED",
+      "weight": 0.917,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.75,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e40",
+      "from": "CrewAI",
+      "to": "使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践",
+      "type": "EXTRACTED",
+      "weight": 0.39,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.571,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e41",
+      "from": "CrewAI",
+      "to": "GoHumanLoop",
+      "type": "EXTRACTED",
+      "weight": 0.762,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.286,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e42",
+      "from": "CrewAI",
+      "to": "Human-in-the-loop",
+      "type": "EXTRACTED",
+      "weight": 0.769,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.308,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e43",
+      "from": "CrewAI",
+      "to": "Agent 人机协同",
+      "type": "EXTRACTED",
+      "weight": 0.8,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.4,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e44",
+      "from": "CrewAI",
+      "to": "AI Agent 安全审批",
+      "type": "EXTRACTED",
+      "weight": 0.737,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.211,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e45",
+      "from": "GoHumanLoop-WeWork",
+      "to": "企业微信",
+      "type": "EXTRACTED",
+      "weight": 0.909,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.727,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e46",
+      "from": "GoHumanLoop-WeWork",
+      "to": "GoHumanLoop",
+      "type": "EXTRACTED",
+      "weight": 0.905,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.714,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e47",
+      "from": "GoHumanLoop-WeWork",
+      "to": "Human-in-the-loop",
+      "type": "EXTRACTED",
+      "weight": 0.897,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.692,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e48",
+      "from": "GoHumanLoop-WeWork",
+      "to": "LangGraph",
+      "type": "EXTRACTED",
+      "weight": 0.773,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.818,
+        "source_overlap": 0.5,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e49",
+      "from": "GoHumanLoop-WeWork",
+      "to": "API Provider",
+      "type": "EXTRACTED",
+      "weight": 0.909,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.727,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e50",
+      "from": "GoHumanLoop-WeWork",
+      "to": "AI Agent 安全审批",
+      "type": "EXTRACTED",
+      "weight": 0.842,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.526,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e51",
+      "from": "GoHumanLoop-WeWork",
+      "to": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）",
+      "type": "EXTRACTED",
+      "weight": 0.442,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.727,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e52",
+      "from": "GoHumanLoop-WeWork",
+      "to": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）",
+      "type": "EXTRACTED",
+      "weight": 0.473,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.818,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e53",
+      "from": "GoHumanLoop-WeWork",
+      "to": "LangGraphAdapter",
+      "type": "EXTRACTED",
+      "weight": 0.939,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.818,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e54",
+      "from": "GoHumanLoop-WeWork",
+      "to": "企业 IM 人机协同",
+      "type": "EXTRACTED",
+      "weight": 0.788,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.364,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e55",
+      "from": "GoHumanLoop",
+      "to": "Human-in-the-loop",
+      "type": "EXTRACTED",
+      "weight": 0.952,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.857,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e56",
+      "from": "GoHumanLoop",
+      "to": "LangGraph",
+      "type": "EXTRACTED",
+      "weight": 0.738,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.714,
+        "source_overlap": 0.5,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e57",
+      "from": "GoHumanLoop",
+      "to": "CrewAI",
+      "type": "EXTRACTED",
+      "weight": 0.762,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.286,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e58",
+      "from": "GoHumanLoop",
+      "to": "GoHumanLoop-WeWork",
+      "type": "EXTRACTED",
+      "weight": 0.905,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.714,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e59",
+      "from": "GoHumanLoop",
+      "to": "企业微信",
+      "type": "EXTRACTED",
+      "weight": 0.857,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.571,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e60",
+      "from": "GoHumanLoop",
+      "to": "API Provider",
+      "type": "EXTRACTED",
+      "weight": 0.857,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.571,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e61",
+      "from": "GoHumanLoop",
+      "to": "LangGraphAdapter",
+      "type": "EXTRACTED",
+      "weight": 0.881,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.643,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e62",
+      "from": "GoHumanLoop",
+      "to": "Agent 人机协同",
+      "type": "EXTRACTED",
+      "weight": 0.881,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.643,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e63",
+      "from": "GoHumanLoop",
+      "to": "AI Agent 安全审批",
+      "type": "EXTRACTED",
+      "weight": 0.895,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.684,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e64",
+      "from": "GoHumanLoop",
+      "to": "使用GoHumanLoop增强你的Agent人机协同 - LangGraph 中的实践",
+      "type": "EXTRACTED",
+      "weight": 0.367,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.5,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e65",
+      "from": "GoHumanLoop",
+      "to": "使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践",
+      "type": "EXTRACTED",
+      "weight": 0.343,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.429,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e66",
+      "from": "GoHumanLoop",
+      "to": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）",
+      "type": "EXTRACTED",
+      "weight": 0.39,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.571,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e67",
+      "from": "GoHumanLoop",
+      "to": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）",
+      "type": "EXTRACTED",
+      "weight": 0.414,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.643,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e68",
+      "from": "Human-in-the-loop",
+      "to": "GoHumanLoop",
+      "type": "EXTRACTED",
+      "weight": 0.952,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.857,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e69",
+      "from": "Human-in-the-loop",
+      "to": "LangGraph",
+      "type": "EXTRACTED",
+      "weight": 0.731,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.692,
+        "source_overlap": 0.5,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e70",
+      "from": "Human-in-the-loop",
+      "to": "CrewAI",
+      "type": "EXTRACTED",
+      "weight": 0.769,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.308,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e71",
+      "from": "Human-in-the-loop",
+      "to": "企业微信",
+      "type": "EXTRACTED",
+      "weight": 0.846,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.538,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e72",
+      "from": "Human-in-the-loop",
+      "to": "GoHumanLoop-WeWork",
+      "type": "EXTRACTED",
+      "weight": 0.897,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.692,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e73",
+      "from": "Human-in-the-loop",
+      "to": "AI Agent 安全审批",
+      "type": "EXTRACTED",
+      "weight": 0.877,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.632,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e74",
+      "from": "Human-in-the-loop",
+      "to": "使用GoHumanLoop增强你的Agent人机协同 - LangGraph 中的实践",
+      "type": "EXTRACTED",
+      "weight": 0.379,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.538,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e75",
+      "from": "Human-in-the-loop",
+      "to": "使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践",
+      "type": "EXTRACTED",
+      "weight": 0.354,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.462,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e76",
+      "from": "Human-in-the-loop",
+      "to": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）",
+      "type": "EXTRACTED",
+      "weight": 0.379,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.538,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e77",
+      "from": "Human-in-the-loop",
+      "to": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）",
+      "type": "EXTRACTED",
+      "weight": 0.405,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.615,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e78",
+      "from": "Human-in-the-loop",
+      "to": "LangGraphAdapter",
+      "type": "EXTRACTED",
+      "weight": 0.872,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.615,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e79",
+      "from": "Human-in-the-loop",
+      "to": "Agent 人机协同",
+      "type": "EXTRACTED",
+      "weight": 0.872,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.615,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e80",
+      "from": "LangGraph",
+      "to": "使用GoHumanLoop增强你的Agent人机协同 - LangGraph 中的实践",
+      "type": "EXTRACTED",
+      "weight": 0.352,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.455,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e81",
+      "from": "LangGraph",
+      "to": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）",
+      "type": "EXTRACTED",
+      "weight": 0.473,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.818,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e82",
+      "from": "LangGraph",
+      "to": "GoHumanLoop",
+      "type": "EXTRACTED",
+      "weight": 0.738,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.714,
+        "source_overlap": 0.5,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e83",
+      "from": "LangGraph",
+      "to": "LangGraphAdapter",
+      "type": "EXTRACTED",
+      "weight": 0.939,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.818,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e84",
+      "from": "LangGraph",
+      "to": "API Provider",
+      "type": "EXTRACTED",
+      "weight": 0.712,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.636,
+        "source_overlap": 0.5,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e85",
+      "from": "LangGraph",
+      "to": "GoHumanLoop-WeWork",
+      "type": "EXTRACTED",
+      "weight": 0.773,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.818,
+        "source_overlap": 0.5,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e86",
+      "from": "LangGraph",
+      "to": "Human-in-the-loop",
+      "type": "EXTRACTED",
+      "weight": 0.731,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.692,
+        "source_overlap": 0.5,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e87",
+      "from": "LangGraph",
+      "to": "Agent 人机协同",
+      "type": "EXTRACTED",
+      "weight": 0.682,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.545,
+        "source_overlap": 0.5,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e88",
+      "from": "LangGraph",
+      "to": "AI Agent 安全审批",
+      "type": "EXTRACTED",
+      "weight": 0.675,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.526,
+        "source_overlap": 0.5,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e89",
+      "from": "LangGraphAdapter",
+      "to": "GoHumanLoop",
+      "type": "EXTRACTED",
+      "weight": 0.881,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.643,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e90",
+      "from": "LangGraphAdapter",
+      "to": "LangGraph",
+      "type": "EXTRACTED",
+      "weight": 0.939,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.818,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e91",
+      "from": "LangGraphAdapter",
+      "to": "Human-in-the-loop",
+      "type": "EXTRACTED",
+      "weight": 0.872,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.615,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e92",
+      "from": "LangGraphAdapter",
+      "to": "API Provider",
+      "type": "EXTRACTED",
+      "weight": 0.9,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.7,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e93",
+      "from": "LangGraphAdapter",
+      "to": "GoHumanLoop-WeWork",
+      "type": "EXTRACTED",
+      "weight": 0.939,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.818,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e94",
+      "from": "LangGraphAdapter",
+      "to": "AI Agent 安全审批",
+      "type": "EXTRACTED",
+      "weight": 0.825,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.474,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e95",
+      "from": "LangGraphAdapter",
+      "to": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）",
+      "type": "EXTRACTED",
+      "weight": 0.5,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.9,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e96",
+      "from": "企业微信",
+      "to": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）",
+      "type": "EXTRACTED",
+      "weight": 0.496,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.889,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e97",
+      "from": "企业微信",
+      "to": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）",
+      "type": "EXTRACTED",
+      "weight": 0.433,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.7,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e98",
+      "from": "企业微信",
+      "to": "GoHumanLoop-WeWork",
+      "type": "EXTRACTED",
+      "weight": 0.909,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.727,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e99",
+      "from": "企业微信",
+      "to": "GoHumanLoop",
+      "type": "EXTRACTED",
+      "weight": 0.857,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.571,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e100",
+      "from": "企业微信",
+      "to": "AI Agent 安全审批",
+      "type": "EXTRACTED",
+      "weight": 0.807,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.421,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e101",
+      "from": "企业微信",
+      "to": "企业 IM 人机协同",
+      "type": "EXTRACTED",
+      "weight": 0.815,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.444,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e102",
+      "from": "企业微信",
+      "to": "API Provider",
+      "type": "EXTRACTED",
+      "weight": 0.889,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.667,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e103",
+      "from": "企业微信",
+      "to": "LangGraph",
+      "type": "EXTRACTED",
+      "weight": 0.742,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.727,
+        "source_overlap": 0.5,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e104",
+      "from": "企业微信",
+      "to": "LangGraphAdapter",
+      "type": "EXTRACTED",
+      "weight": 0.933,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.8,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e105",
+      "from": "企业微信",
+      "to": "Human-in-the-loop",
+      "type": "EXTRACTED",
+      "weight": 0.846,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.538,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e106",
+      "from": "Agent 人机协同",
+      "to": "使用GoHumanLoop增强你的Agent人机协同 - LangGraph 中的实践",
+      "type": "EXTRACTED",
+      "weight": 0.4,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.7,
+        "source_overlap": 0,
+        "type_affinity": 0.5
+      }
+    },
+    {
+      "id": "e107",
+      "from": "Agent 人机协同",
+      "to": "使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践",
+      "type": "EXTRACTED",
+      "weight": 0.367,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.6,
+        "source_overlap": 0,
+        "type_affinity": 0.5
+      }
+    },
+    {
+      "id": "e108",
+      "from": "Agent 人机协同",
+      "to": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）",
+      "type": "EXTRACTED",
+      "weight": 0.333,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.5,
+        "source_overlap": 0,
+        "type_affinity": 0.5
+      }
+    },
+    {
+      "id": "e109",
+      "from": "Agent 人机协同",
+      "to": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）",
+      "type": "EXTRACTED",
+      "weight": 0.333,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.5,
+        "source_overlap": 0,
+        "type_affinity": 0.5
+      }
+    },
+    {
+      "id": "e110",
+      "from": "Agent 人机协同",
+      "to": "GoHumanLoop",
+      "type": "EXTRACTED",
+      "weight": 0.881,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.643,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e111",
+      "from": "Agent 人机协同",
+      "to": "LangGraph",
+      "type": "EXTRACTED",
+      "weight": 0.682,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.545,
+        "source_overlap": 0.5,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e112",
+      "from": "Agent 人机协同",
+      "to": "CrewAI",
+      "type": "EXTRACTED",
+      "weight": 0.8,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.4,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e113",
+      "from": "Agent 人机协同",
+      "to": "GoHumanLoop-WeWork",
+      "type": "EXTRACTED",
+      "weight": 0.879,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.636,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e114",
+      "from": "Agent 人机协同",
+      "to": "企业微信",
+      "type": "EXTRACTED",
+      "weight": 0.867,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.6,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e115",
+      "from": "Agent 人机协同",
+      "to": "API Provider",
+      "type": "EXTRACTED",
+      "weight": 0.833,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.5,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e116",
+      "from": "Agent 人机协同",
+      "to": "LangGraphAdapter",
+      "type": "EXTRACTED",
+      "weight": 0.867,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.6,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e117",
+      "from": "Agent 人机协同",
+      "to": "Human-in-the-loop",
+      "type": "EXTRACTED",
+      "weight": 0.872,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.615,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e118",
+      "from": "Agent 人机协同",
+      "to": "AI Agent 安全审批",
+      "type": "EXTRACTED",
+      "weight": 0.825,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.474,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e119",
+      "from": "Agent 人机协同",
+      "to": "企业 IM 人机协同",
+      "type": "EXTRACTED",
+      "weight": 0.667,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.2,
+        "source_overlap": 1,
+        "type_affinity": 0.8
+      }
+    },
+    {
+      "id": "e120",
+      "from": "Agent 替代工具型软件",
+      "to": "为了不花那120刀，我把电脑清理软件做成了开源skill",
+      "type": "EXTRACTED",
+      "weight": 0.433,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.8,
+        "source_overlap": 0,
+        "type_affinity": 0.5
+      }
+    },
+    {
+      "id": "e121",
+      "from": "Agent 替代工具型软件",
+      "to": "Agent Skill",
+      "type": "EXTRACTED",
+      "weight": 0.933,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.8,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e122",
+      "from": "Agent 替代工具型软件",
+      "to": "Codex",
+      "type": "EXTRACTED",
+      "weight": 0.867,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.6,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e123",
+      "from": "Agent 替代工具型软件",
+      "to": "CleanMyMac",
+      "type": "EXTRACTED",
+      "weight": 0.867,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.6,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e124",
+      "from": "Agent 替代工具型软件",
+      "to": "AI Agent 安全审批",
+      "type": "EXTRACTED",
+      "weight": 0.737,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.211,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e125",
+      "from": "企业 IM 人机协同",
+      "to": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）",
+      "type": "EXTRACTED",
+      "weight": 0.315,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.444,
+        "source_overlap": 0,
+        "type_affinity": 0.5
+      }
+    },
+    {
+      "id": "e126",
+      "from": "企业 IM 人机协同",
+      "to": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）",
+      "type": "EXTRACTED",
+      "weight": 0.267,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.3,
+        "source_overlap": 0,
+        "type_affinity": 0.5
+      }
+    },
+    {
+      "id": "e127",
+      "from": "企业 IM 人机协同",
+      "to": "GoHumanLoop-WeWork",
+      "type": "EXTRACTED",
+      "weight": 0.788,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.364,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e128",
+      "from": "企业 IM 人机协同",
+      "to": "企业微信",
+      "type": "EXTRACTED",
+      "weight": 0.815,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.444,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e129",
+      "from": "企业 IM 人机协同",
+      "to": "API Provider",
+      "type": "EXTRACTED",
+      "weight": 0.852,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.556,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e130",
+      "from": "企业 IM 人机协同",
+      "to": "LangGraphAdapter",
+      "type": "EXTRACTED",
+      "weight": 0.8,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.4,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e131",
+      "from": "企业 IM 人机协同",
+      "to": "AI Agent 安全审批",
+      "type": "EXTRACTED",
+      "weight": 0.754,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.263,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e132",
+      "from": "企业 IM 人机协同",
+      "to": "Agent 人机协同",
+      "type": "EXTRACTED",
+      "weight": 0.667,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.2,
+        "source_overlap": 1,
+        "type_affinity": 0.8
+      }
+    },
+    {
+      "id": "e133",
+      "from": "企业 IM 人机协同",
+      "to": "GoHumanLoop",
+      "type": "EXTRACTED",
+      "weight": 0.786,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.357,
+        "source_overlap": 1,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e134",
+      "from": "企业 IM 人机协同",
+      "to": "LangGraph",
+      "type": "EXTRACTED",
+      "weight": 0.621,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.364,
+        "source_overlap": 0.5,
+        "type_affinity": 1
+      }
+    },
+    {
+      "id": "e135",
+      "from": "为了不花那120刀，我把电脑清理软件做成了开源skill",
+      "to": "Agent Skill",
+      "type": "EXTRACTED",
+      "weight": 0.467,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.8,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e136",
+      "from": "为了不花那120刀，我把电脑清理软件做成了开源skill",
+      "to": "Codex",
+      "type": "EXTRACTED",
+      "weight": 0.4,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.6,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e137",
+      "from": "为了不花那120刀，我把电脑清理软件做成了开源skill",
+      "to": "CleanMyMac",
+      "type": "EXTRACTED",
+      "weight": 0.4,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.6,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e138",
+      "from": "为了不花那120刀，我把电脑清理软件做成了开源skill",
+      "to": "AI Agent 安全审批",
+      "type": "EXTRACTED",
+      "weight": 0.27,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.211,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e139",
+      "from": "为了不花那120刀，我把电脑清理软件做成了开源skill",
+      "to": "Agent 替代工具型软件",
+      "type": "EXTRACTED",
+      "weight": 0.433,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.8,
+        "source_overlap": 0,
+        "type_affinity": 0.5
+      }
+    },
+    {
+      "id": "e140",
+      "from": "使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践",
+      "to": "CrewAI",
+      "type": "EXTRACTED",
+      "weight": 0.39,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.571,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e141",
+      "from": "使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践",
+      "to": "GoHumanLoop",
+      "type": "EXTRACTED",
+      "weight": 0.343,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.429,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e142",
+      "from": "使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践",
+      "to": "Human-in-the-loop",
+      "type": "EXTRACTED",
+      "weight": 0.354,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.462,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e143",
+      "from": "使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践",
+      "to": "Agent 人机协同",
+      "type": "EXTRACTED",
+      "weight": 0.367,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.6,
+        "source_overlap": 0,
+        "type_affinity": 0.5
+      }
+    },
+    {
+      "id": "e144",
+      "from": "使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践",
+      "to": "AI Agent 安全审批",
+      "type": "EXTRACTED",
+      "weight": 0.305,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.316,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e145",
+      "from": "使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践",
+      "to": "使用GoHumanLoop增强你的Agent人机协同 - LangGraph 中的实践",
+      "type": "EXTRACTED",
+      "weight": 0.35,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.75,
+        "source_overlap": 0,
+        "type_affinity": 0.3
+      }
+    },
+    {
+      "id": "e146",
+      "from": "使用GoHumanLoop增强你的Agent人机协同 - LangGraph 中的实践",
+      "to": "GoHumanLoop",
+      "type": "EXTRACTED",
+      "weight": 0.367,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.5,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e147",
+      "from": "使用GoHumanLoop增强你的Agent人机协同 - LangGraph 中的实践",
+      "to": "LangGraph",
+      "type": "EXTRACTED",
+      "weight": 0.352,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.455,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e148",
+      "from": "使用GoHumanLoop增强你的Agent人机协同 - LangGraph 中的实践",
+      "to": "Human-in-the-loop",
+      "type": "EXTRACTED",
+      "weight": 0.379,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.538,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e149",
+      "from": "使用GoHumanLoop增强你的Agent人机协同 - LangGraph 中的实践",
+      "to": "Agent 人机协同",
+      "type": "EXTRACTED",
+      "weight": 0.4,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.7,
+        "source_overlap": 0,
+        "type_affinity": 0.5
+      }
+    },
+    {
+      "id": "e150",
+      "from": "使用GoHumanLoop增强你的Agent人机协同 - LangGraph 中的实践",
+      "to": "AI Agent 安全审批",
+      "type": "EXTRACTED",
+      "weight": 0.323,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.368,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e151",
+      "from": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）",
+      "to": "GoHumanLoop-WeWork",
+      "type": "EXTRACTED",
+      "weight": 0.442,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.727,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e152",
+      "from": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）",
+      "to": "GoHumanLoop",
+      "type": "EXTRACTED",
+      "weight": 0.39,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.571,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e153",
+      "from": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）",
+      "to": "企业微信",
+      "type": "EXTRACTED",
+      "weight": 0.496,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.889,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e154",
+      "from": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）",
+      "to": "API Provider",
+      "type": "EXTRACTED",
+      "weight": 0.422,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.667,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e155",
+      "from": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）",
+      "to": "Human-in-the-loop",
+      "type": "EXTRACTED",
+      "weight": 0.379,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.538,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e156",
+      "from": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）",
+      "to": "AI Agent 安全审批",
+      "type": "EXTRACTED",
+      "weight": 0.34,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.421,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e157",
+      "from": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）",
+      "to": "Agent 人机协同",
+      "type": "EXTRACTED",
+      "weight": 0.333,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.5,
+        "source_overlap": 0,
+        "type_affinity": 0.5
+      }
+    },
+    {
+      "id": "e158",
+      "from": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）",
+      "to": "企业 IM 人机协同",
+      "type": "EXTRACTED",
+      "weight": 0.315,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.444,
+        "source_overlap": 0,
+        "type_affinity": 0.5
+      }
+    },
+    {
+      "id": "e159",
+      "from": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）",
+      "to": "使用GoHumanLoop增强你的Agent人机协同 - LangGraph 中的实践",
+      "type": "EXTRACTED",
+      "weight": 0.285,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.556,
+        "source_overlap": 0,
+        "type_affinity": 0.3
+      }
+    },
+    {
+      "id": "e160",
+      "from": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）",
+      "to": "使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践",
+      "type": "EXTRACTED",
+      "weight": 0.285,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.556,
+        "source_overlap": 0,
+        "type_affinity": 0.3
+      }
+    },
+    {
+      "id": "e161",
+      "from": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）",
+      "to": "LangGraph",
+      "type": "EXTRACTED",
+      "weight": 0.473,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.818,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e162",
+      "from": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）",
+      "to": "GoHumanLoop",
+      "type": "EXTRACTED",
+      "weight": 0.414,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.643,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e163",
+      "from": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）",
+      "to": "API Provider",
+      "type": "EXTRACTED",
+      "weight": 0.433,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.7,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e164",
+      "from": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）",
+      "to": "GoHumanLoop-WeWork",
+      "type": "EXTRACTED",
+      "weight": 0.473,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.818,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e165",
+      "from": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）",
+      "to": "企业微信",
+      "type": "EXTRACTED",
+      "weight": 0.433,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.7,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e166",
+      "from": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）",
+      "to": "LangGraphAdapter",
+      "type": "EXTRACTED",
+      "weight": 0.5,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.9,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e167",
+      "from": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）",
+      "to": "Human-in-the-loop",
+      "type": "EXTRACTED",
+      "weight": 0.405,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.615,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e168",
+      "from": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）",
+      "to": "AI Agent 安全审批",
+      "type": "EXTRACTED",
+      "weight": 0.358,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.474,
+        "source_overlap": 0,
+        "type_affinity": 0.6
+      }
+    },
+    {
+      "id": "e169",
+      "from": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）",
+      "to": "Agent 人机协同",
+      "type": "EXTRACTED",
+      "weight": 0.333,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.5,
+        "source_overlap": 0,
+        "type_affinity": 0.5
+      }
+    },
+    {
+      "id": "e170",
+      "from": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）",
+      "to": "企业 IM 人机协同",
+      "type": "EXTRACTED",
+      "weight": 0.267,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.3,
+        "source_overlap": 0,
+        "type_affinity": 0.5
+      }
+    },
+    {
+      "id": "e171",
+      "from": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）",
+      "to": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）",
+      "type": "EXTRACTED",
+      "weight": 0.367,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.8,
+        "source_overlap": 0,
+        "type_affinity": 0.3
+      }
+    },
+    {
+      "id": "e172",
+      "from": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）",
+      "to": "使用GoHumanLoop增强你的Agent人机协同 - LangGraph 中的实践",
+      "type": "EXTRACTED",
+      "weight": 0.267,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.5,
+        "source_overlap": 0,
+        "type_affinity": 0.3
+      }
+    },
+    {
+      "id": "e173",
+      "from": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）",
+      "to": "使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践",
+      "type": "EXTRACTED",
+      "weight": 0.233,
+      "source_signal_available": true,
+      "signals": {
+        "co_citation": 0.4,
+        "source_overlap": 0,
+        "type_affinity": 0.3
+      }
+    }
+  ],
+  "insights": {
+    "surprising_connections": [
+      {
+        "from": "AI Agent 安全审批",
+        "to": "GoHumanLoop",
+        "weight": 0.895,
+        "from_community": "Agent 替代工具型软件",
+        "to_community": "Agent 人机协同"
+      },
+      {
+        "from": "AI Agent 安全审批",
+        "to": "Human-in-the-loop",
+        "weight": 0.877,
+        "from_community": "Agent 替代工具型软件",
+        "to_community": "Agent 人机协同"
+      },
+      {
+        "from": "AI Agent 安全审批",
+        "to": "GoHumanLoop-WeWork",
+        "weight": 0.842,
+        "from_community": "Agent 替代工具型软件",
+        "to_community": "Agent 人机协同"
+      },
+      {
+        "from": "AI Agent 安全审批",
+        "to": "Agent 人机协同",
+        "weight": 0.825,
+        "from_community": "Agent 替代工具型软件",
+        "to_community": "Agent 人机协同"
+      },
+      {
+        "from": "AI Agent 安全审批",
+        "to": "API Provider",
+        "weight": 0.825,
+        "from_community": "Agent 替代工具型软件",
+        "to_community": "Agent 人机协同"
+      },
+      {
+        "from": "AI Agent 安全审批",
+        "to": "LangGraphAdapter",
+        "weight": 0.825,
+        "from_community": "Agent 替代工具型软件",
+        "to_community": "Agent 人机协同"
+      },
+      {
+        "from": "AI Agent 安全审批",
+        "to": "企业微信",
+        "weight": 0.807,
+        "from_community": "Agent 替代工具型软件",
+        "to_community": "Agent 人机协同"
+      },
+      {
+        "from": "Agent 人机协同",
+        "to": "CrewAI",
+        "weight": 0.8,
+        "from_community": "Agent 人机协同",
+        "to_community": "使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践"
+      }
+    ],
+    "isolated_nodes": [],
+    "bridge_nodes": [
+      {
+        "id": "Agent 人机协同",
+        "label": "Agent 人机协同",
+        "community": "Agent 人机协同",
+        "connected_communities": [
+          "Agent 替代工具型软件",
+          "使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践"
+        ],
+        "community_count": 2
+      },
+      {
+        "id": "AI Agent 安全审批",
+        "label": "AI Agent 安全审批",
+        "community": "Agent 替代工具型软件",
+        "connected_communities": [
+          "Agent 人机协同",
+          "使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践"
+        ],
+        "community_count": 2
+      },
+      {
+        "id": "CrewAI",
+        "label": "CrewAI",
+        "community": "使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践",
+        "connected_communities": [
+          "Agent 人机协同",
+          "Agent 替代工具型软件"
+        ],
+        "community_count": 2
+      },
+      {
+        "id": "GoHumanLoop",
+        "label": "GoHumanLoop",
+        "community": "Agent 人机协同",
+        "connected_communities": [
+          "Agent 替代工具型软件",
+          "使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践"
+        ],
+        "community_count": 2
+      },
+      {
+        "id": "Human-in-the-loop",
+        "label": "Human-in-the-loop",
+        "community": "Agent 人机协同",
+        "connected_communities": [
+          "Agent 替代工具型软件",
+          "使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践"
+        ],
+        "community_count": 2
+      },
+      {
+        "id": "LangGraph",
+        "label": "LangGraph",
+        "community": "Agent 人机协同",
+        "connected_communities": [
+          "Agent 替代工具型软件",
+          "使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践"
+        ],
+        "community_count": 2
+      },
+      {
+        "id": "使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践",
+        "label": "使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践",
+        "community": "使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践",
+        "connected_communities": [
+          "Agent 人机协同",
+          "Agent 替代工具型软件"
+        ],
+        "community_count": 2
+      },
+      {
+        "id": "使用GoHumanLoop增强你的Agent人机协同 - LangGraph 中的实践",
+        "label": "使用GoHumanLoop增强你的Agent人机协同 - LangGraph 中的实践",
+        "community": "使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践",
+        "connected_communities": [
+          "Agent 人机协同",
+          "Agent 替代工具型软件"
+        ],
+        "community_count": 2
+      },
+      {
+        "id": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）",
+        "label": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）",
+        "community": "Agent 人机协同",
+        "connected_communities": [
+          "Agent 替代工具型软件",
+          "使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践"
+        ],
+        "community_count": 2
+      },
+      {
+        "id": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）",
+        "label": "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）",
+        "community": "Agent 人机协同",
+        "connected_communities": [
+          "Agent 替代工具型软件",
+          "使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践"
+        ],
+        "community_count": 2
+      }
+    ],
+    "sparse_communities": [],
+    "meta": {
+      "degraded": false,
+      "node_count": 20,
+      "edge_count": 173,
+      "max_insight_nodes": 250,
+      "max_insight_edges": 1000
+    }
+  },
+  "learning": {
+    "version": 1,
+    "entry": {
+      "recommended_start_node_id": "GoHumanLoop",
+      "recommended_start_reason": "community_hub",
+      "default_mode": "global"
+    },
+    "views": {
+      "path": {
+        "enabled": true,
+        "start_node_id": "GoHumanLoop",
+        "node_ids": [
+          "GoHumanLoop",
+          "API Provider",
+          "Agent 人机协同",
+          "GoHumanLoop-WeWork",
+          "Human-in-the-loop",
+          "LangGraph",
+          "LangGraphAdapter",
+          "企业 IM 人机协同",
+          "企业微信",
+          "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）",
+          "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）"
+        ],
+        "degraded": false
+      },
+      "community": {
+        "enabled": true,
+        "community_id": "Agent 人机协同",
+        "label": "Agent 人机协同",
+        "node_ids": [
+          "API Provider",
+          "Agent 人机协同",
+          "GoHumanLoop",
+          "GoHumanLoop-WeWork",
+          "Human-in-the-loop",
+          "LangGraph",
+          "LangGraphAdapter",
+          "企业 IM 人机协同",
+          "企业微信",
+          "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）",
+          "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）"
+        ],
+        "is_weak": false,
+        "degraded": false
+      },
+      "global": {
+        "enabled": true,
+        "node_ids": [
+          "AI Agent 安全审批",
+          "GoHumanLoop",
+          "Human-in-the-loop",
+          "Agent 人机协同",
+          "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）",
+          "GoHumanLoop-WeWork",
+          "LangGraph",
+          "企业微信",
+          "使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）",
+          "API Provider",
+          "LangGraphAdapter",
+          "企业 IM 人机协同",
+          "使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践",
+          "使用GoHumanLoop增强你的Agent人机协同 - LangGraph 中的实践",
+          "Agent Skill",
+          "Agent 替代工具型软件",
+          "CrewAI",
+          "为了不花那120刀，我把电脑清理软件做成了开源skill",
+          "CleanMyMac",
+          "Codex"
+        ],
+        "degraded": false
+      }
+    },
+    "communities": [
+      {
+        "id": "Agent 人机协同",
+        "label": "Agent 人机协同",
+        "node_count": 11,
+        "source_count": 2,
+        "internal_edge_weight": 62.857,
+        "is_primary": true,
+        "is_weak": false,
+        "recommended_start_node_id": "GoHumanLoop"
+      },
+      {
+        "id": "Agent 替代工具型软件",
+        "label": "Agent 替代工具型软件",
+        "node_count": 6,
+        "source_count": 1,
+        "internal_edge_weight": 18.998,
+        "is_primary": false,
+        "is_weak": false,
+        "recommended_start_node_id": "AI Agent 安全审批"
+      },
+      {
+        "id": "使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践",
+        "label": "使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践",
+        "node_count": 3,
+        "source_count": 2,
+        "internal_edge_weight": 1.13,
+        "is_primary": false,
+        "is_weak": false,
+        "recommended_start_node_id": "使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践"
+      }
+    ],
+    "degraded": {
+      "path_to_community": false,
+      "community_to_global": false
+    }
+  }
+}
+</script>
+
+<!-- TWEAKS DEFAULTS (editable by host) -->
+<script>
+window.__TWEAKS = /*EDITMODE-BEGIN*/{
+  "variant": "wash",
+  "sizeMode": "uniform",
+  "bubbleMode": "wash",
+  "nodeStyle": "card"
+}/*EDITMODE-END*/;
+</script>
+
+<!-- Libraries -->
+<script src="d3.min.js" defer></script>
+<script src="rough.min.js" defer></script>
+<script src="marked.min.js" defer></script>
+<script src="purify.min.js" defer></script>
+
+<!-- Sample graph data -->
+<!-- Main app -->
+<script src="graph-wash-helpers.js" defer></script>
+<script src="graph-wash.js" defer></script>
+
+</body>
+</html>

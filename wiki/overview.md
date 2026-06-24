@@ -28,9 +28,9 @@
 
 | 类型 | 数量 | 查看 |
 |------|------|------|
-| 素材 | 1 | 见 `wiki/sources/` |
-| 实体 | 4 | 见 `wiki/entities/` |
-| 主题 | 1 | 见 `wiki/topics/` |
+| 素材 | 5 | 见 `wiki/sources/` |
+| 实体 | 12 | 见 `wiki/entities/` |
+| 主题 | 3 | 见 `wiki/topics/` |
 | 对比 | 0 | 见 `wiki/comparisons/` |
 | 综合 | 0 | 见 `wiki/synthesis/` |
 
@@ -38,4 +38,8 @@
 
 ## 最近更新
 
+- [[使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（二）]]
+- [[为了不花那120刀，我把电脑清理软件做成了开源skill]]
+- [[使用GoHumanLoop将你的AI Agent在企业微信建立人机协同（一）]]
+- [[使用GoHumanLoop增强你的Agent人机协同 - CrewAI 中的实践]]
 - [[使用GoHumanLoop增强你的Agent人机协同 - LangGraph 中的实践]]
