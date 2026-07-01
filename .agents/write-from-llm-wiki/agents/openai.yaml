@@ -1,4 +1,0 @@
-interface:
-  display_name: "Wiki 文章输出 SOP"
-  short_description: "基于 llm-wiki 知识库生成可发布文章草稿流程"
-  default_prompt: "Use $write-from-llm-wiki to turn my current llm-wiki knowledge base into a publishable article."
